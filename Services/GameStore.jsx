@@ -3,7 +3,7 @@ import axios from 'axios';
 
 export const GameStoreContext = createContext();
 
-const api=axios.create({baseURL:'http://localhost:2001'});
+export const api=axios.create({baseURL:'http://localhost:2001'});
 
 export const GameStoreProvider = ({children})=>{
 
