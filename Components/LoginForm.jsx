@@ -1,13 +1,14 @@
 import { useState } from "react";
 import Button from "@mui/material/Button";
 import { useAxios } from "../Services/GameStore";
-
+import {useAuth} from "../Context/AuthContext"
 
 export default function LoginForm() {
     const [user, setUser] = useState({
         userName: "",
         userPassword: ""
     })
+    const {login}=useAuth()
 
       const api=useAxios()
 
@@ -22,8 +23,7 @@ export default function LoginForm() {
         e.preventDefault()
            api.post('/main/users/auth/login',user)
     .then((response)=>{
-        localStorage.setItem("token",response.data.token)
-        console.log(response.data.message);
+        login(response.data.token)
     })
     .catch((error)=>{
         console.log(error.message);

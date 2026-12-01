@@ -1,4 +1,3 @@
-import { useAxios } from '../Services/GameStore.jsx';
 import { Routes, Route } from 'react-router-dom';
 import HomePage from '../Pages/HomePage.jsx';
 import GamesPage from '../Pages/GamesPage.jsx';
@@ -8,14 +7,12 @@ import RegisterPage from '../Pages/RegisterPage.jsx';
 import ProfilePage from '../Pages/ProfilePage.jsx';
 import NotFoundPage from '../Pages/NotFoundPage.jsx';
 import Navbar from '../Components/Navbar.jsx';
+import ProtectedRoute from '../Components/ProtectedRoute.jsx';
  
 
 
 
 function App() {
-
-  const api = useAxios();
-
 
 
   return (
@@ -28,7 +25,7 @@ function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="*" element={<NotFoundPage />} />
-        <Route path="/profilepage" element={<ProfilePage />} />
+        <Route path="/profilepage" element={<ProtectedRoute><ProfilePage/></ProtectedRoute>}/>
       </Routes>
     </>
   )
