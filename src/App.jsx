@@ -8,6 +8,7 @@ import ProfilePage from '../Pages/ProfilePage.jsx';
 import NotFoundPage from '../Pages/NotFoundPage.jsx';
 import Navbar from '../Components/Navbar.jsx';
 import ProtectedRoute from '../Components/ProtectedRoute.jsx';
+import CartPage from '../Pages/CartPage';
  
 
 
@@ -26,6 +27,7 @@ function App() {
         <Route path="/register" element={<RegisterPage />} />
         <Route path="*" element={<NotFoundPage />} />
         <Route path="/profilepage" element={<ProtectedRoute><ProfilePage/></ProtectedRoute>}/>
+        <Route path="/cart" element={<ProtectedRoute><CartPage/></ProtectedRoute>}/>
       </Routes>
     </>
   )
