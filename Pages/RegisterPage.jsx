@@ -1,6 +1,13 @@
-export default  function RegisterPage() {
+import RegisterForm from "../Components/RegisterForm";
+
+export default function RegisterPage() {
     return (
-        <h1>Register page</h1>
+        <>
+            <div>
+                <h1 className="flex justify-center">Register Form</h1>
+                <RegisterForm />
+            </div>
+        </>
     );
 }
 
