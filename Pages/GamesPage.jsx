@@ -1,4 +1,5 @@
 import { useGames } from '../Hooks/useGames.jsx';
+import { Link } from "react-router-dom";
 
 
 export default function GamesPage() {
@@ -18,7 +19,7 @@ export default function GamesPage() {
         <div>
             {games.map((u) => (
                 <h1 key={u.GameID}>
-                    Game:{u.GameName} Price:{u.GamePrice}$ Category:{u.GameCategory}</h1>
+                    Game:<Link to={`/games/${u.GameID}`}>{u.GameName}</Link> Price:{u.GamePrice}$ Category:{u.GameCategory}</h1>
             ))}
 
         </div>
