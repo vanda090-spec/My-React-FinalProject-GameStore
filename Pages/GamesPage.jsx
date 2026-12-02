@@ -1,22 +1,27 @@
-import { useEffect } from 'react';
-import { useAxios } from '../Services/GameStore.jsx';
+import { useGames } from '../Hooks/useGames.jsx';
 
 
 export default function GamesPage() {
 
-    const api=useAxios()
+    const { games, loading, error } = useGames()
 
-    useEffect(()=>{
-        api.get("/main/games")
-        .then((respone)=>{
-            console.log(respone.data.games)
-        })
-        .catch((error)=>{
-            console.log(error.message)
-        })
-    },[api])
+    if (loading) {
+        return <h1>Loading page....</h1>
+    }
+    if (error) {
+        return <h1>{error}</h1>
+    }
+    if (games.length === 0) {
+        return <h1>No games found</h1>
+    }
     return (
-        <h1>Game Page</h1>
-    );
+        <div>
+            {games.map((u) => (
+                <h1 key={u.GameID}>
+                    Game:{u.GameName} Price:{u.GamePrice}$ Category:{u.GameCategory}</h1>
+            ))}
+
+        </div>
+    )
 }
 
