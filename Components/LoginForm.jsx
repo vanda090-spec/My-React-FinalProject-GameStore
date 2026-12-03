@@ -49,7 +49,7 @@ export default function LoginForm() {
 
 
     return (
-        <div>
+        <div className="flex justify-center">
             {error}
             <form onSubmit={handleLogin}><h1>Username:<input type="text" name="userName" value={user.userName} onChange={handleChange}></input></h1>
                 <h1>Password:<input type="password" name="userPassword" value={user.userPassword} onChange={handleChange}></input></h1>

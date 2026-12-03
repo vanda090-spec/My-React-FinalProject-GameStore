@@ -27,6 +27,7 @@ export default function GamesPage() {
     const startIndex = (currentPage - 1) * gamesPerPage
     const endIndex = startIndex + gamesPerPage
     const paginationGames = filteredGames.slice(startIndex, endIndex)
+
     return (
         <div>
             {filteredGames.length === 0 && <h1>No matching games found</h1>}
@@ -49,7 +50,7 @@ export default function GamesPage() {
                 <h1 key={u.GameID}>
                     Game:<Link to={`/games/${u.GameID}`}>{u.GameName}</Link> Price:{u.GamePrice}$ Category:{u.GameCategory}</h1>
             ))}
-            {totalPage>1 && (
+            {totalPage > 1 && (
                 <Pagination
 
                     currentPage={currentPage}

@@ -51,10 +51,10 @@ export default function RegisterForm() {
 
     return (
         <>
-            <div>
+            <div className="flex justify-center">
                 {error}
                 <form onSubmit={handleRegister}>
-                    <h1>Username:<input type="text" name="userName" value={user.userName} onChange={handleChange} /></h1>
+                    <h1 >Username:<input type="text" name="userName" value={user.userName} onChange={handleChange} /></h1>
                     <h1>Password:<input type="password" name="userPassword" value={user.userPassword} onChange={handleChange} /></h1>
                     <h1>Email:<input type="text" name="userEmail" value={user.userEmail} onChange={handleChange} /></h1>
                     <h1>Phone:<input type="text" name="userPhone" value={user.userPhone} onChange={handleChange} /></h1>

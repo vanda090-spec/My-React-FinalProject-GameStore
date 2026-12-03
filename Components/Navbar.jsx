@@ -18,6 +18,7 @@ export default function Navbar() {
                 <>
                     <Link to="/profilepage">Profile</Link>
                     <Link to="/cart">Cart</Link>
+                    <Link to="/orders">My Orders</Link>
                     <Button onClick={logout}>Logout</Button>
                 </>
             ) : (
