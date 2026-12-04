@@ -10,7 +10,7 @@ export default function LoginPage() {
         <div >
             <h1 className="flex justify-center">Login Form</h1>
                 {location.state?.message}
-                <LoginForm></LoginForm>
+                <LoginForm/>
             </div>
     )
 }

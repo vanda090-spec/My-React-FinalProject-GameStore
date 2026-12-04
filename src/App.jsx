@@ -11,6 +11,7 @@ import ProtectedRoute from '../Components/ProtectedRoute.jsx';
 import CartPage from '../Pages/CartPage';
 import OrdersPage from '../Pages/OrdersPage.jsx';
 import AccessDeniedPage from '../Pages/AccessDeniedPage.jsx';
+import StaffLoginPage from '../Pages/StaffLoginPage.jsx';
 
 
 
@@ -25,6 +26,7 @@ function App() {
         <Route path="/games" element={< GamesPage />} />
         <Route path="/games/:id" element={<GamesById />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/staff-login" element={<StaffLoginPage/>}/>
         <Route path="/register" element={<RegisterPage />} />
         <Route path="*" element={<NotFoundPage />} />
         <Route path="/access-denied" element={<AccessDeniedPage/>}/>

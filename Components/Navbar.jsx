@@ -25,8 +25,9 @@ export default function Navbar() {
 
             {(!token || !role) && (
                 <>
-                    <Link to="/login">Login</Link>
                     <Link to="/register">Register</Link>
+                    <Link to="/login">Login</Link>
+                    <Link to="/staff-login">Staff Login</Link>
                 </>
             )}
 
