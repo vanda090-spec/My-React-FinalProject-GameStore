@@ -7,8 +7,11 @@ export function useGames() {
     const [games, setGames] = useState([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState("")
+    const [refresh, setRefresh] = useState(0)
 
     useEffect(() => {
+        setLoading(true)
+        setError("")
         api.get("/main/games")
             .then((response) => {
                 setGames(response.data?.games ?? [])
@@ -19,8 +22,11 @@ export function useGames() {
             .finally(() => {
                 setLoading(false)
             })
-    },[api])
+    }, [api, refresh])
 
+    const refreshGames = () => {
+        setRefresh(prev => prev + 1)
+    }
 
-    return { games, loading, error }
+    return { games, loading, error, refreshGames }
 }

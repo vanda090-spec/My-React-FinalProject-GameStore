@@ -13,6 +13,7 @@ import OrdersPage from '../Pages/OrdersPage.jsx';
 import AccessDeniedPage from '../Pages/AccessDeniedPage.jsx';
 import StaffLoginPage from '../Pages/StaffLoginPage.jsx';
 import ManageOrdersPage from '../Pages/ManageOrdersPage.jsx';
+import ManageGamesPage from '../Pages/ManageGamesPage.jsx';
 
 
 
@@ -21,6 +22,7 @@ function App() {
 
   return (
     <>
+    
       <Navbar></Navbar>
       <Routes>
         <Route path="/" element={<HomePage />} />
@@ -44,6 +46,9 @@ function App() {
         </ProtectedRoute>} />
         <Route path="/manage-orders" element={<ProtectedRoute allowedRoles={["admin","employee"]}>
           <ManageOrdersPage/>
+        </ProtectedRoute>} />
+        <Route path="/manage-games" element={<ProtectedRoute allowedRoles={["admin"]}>
+          <ManageGamesPage/>
         </ProtectedRoute>} />
       </Routes>
       
