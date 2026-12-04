@@ -7,17 +7,19 @@ export const CartContext = createContext()
 export const CartContextProvider = ({ children }) => {
 
     const [cart, setCart] = useState([])
-    const { token } = useAuth()
+    const { token, role } = useAuth()
 
     useEffect(() => {
-        if (!token) {
-            setCart([])
-        }
+        setCart([])
     }, [token])
 
 
 
     const addToCart = (game) => {
+
+        if (!token || role != "customer") {
+            return
+        }
 
         setCart((prevCart) => {
 
@@ -34,6 +36,10 @@ export const CartContextProvider = ({ children }) => {
 
     const removeFromCart = (gameID) => {
 
+        if (!token || role !== "customer") {
+            return
+        }
+
         setCart((prevCart) => {
             return prevCart.filter((g) => g.GameID !== gameID)
         })
@@ -41,6 +47,10 @@ export const CartContextProvider = ({ children }) => {
     }
 
     const updateQuantity = (gameID, quantity) => {
+
+        if (!token || role !== "customer") {
+            return
+        }
 
         if (Number.isInteger(quantity) && quantity > 0) {
             setCart((prevCart) => {

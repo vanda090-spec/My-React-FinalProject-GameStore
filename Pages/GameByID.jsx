@@ -7,8 +7,8 @@ import Button from "@mui/material/Button";
 export default function GamesById() {
     const { id } = useParams();
     const { game, loading, error } = useGameById(id)
-    const { cart, addToCart, removeFromCart, updateQuantity ,getTotalPrice} = useCart()
-    const { token } = useAuth()
+    const { cart, addToCart, removeFromCart, updateQuantity, getTotalPrice } = useCart()
+    const { token, role } = useAuth()
 
 
     if (loading) {
@@ -27,20 +27,25 @@ export default function GamesById() {
                 <h1>Game Name:{game.GameName}</h1>
                 <h1>Game Price:{game.GamePrice}$</h1>
                 <h1>Game Category:{game.GameCategory}</h1>
-                {token ? (
+
+                {token && role === "customer" && (
                     <>
                         <h1>Quantity:{quantity}</h1>
                         <h1>Total cart price: {getTotalPrice().toFixed(2)}$</h1>
-                        <Button onClick={() => addToCart(game)}>Add to Cart
-                            +
-                        </Button>
-                        <Button disabled={quantity === 0} onClick={() => updateQuantity(game.GameID, quantity - 1)}>-
-                        </Button>
-                        <Button disabled={quantity === 0} onClick={() => removeFromCart(game.GameID)}>
-                            Remove from cart
-                        </Button>
+
+                        <Button onClick={() => addToCart(game)}> Add to Cart +   </Button>
+
+                        <Button disabled={quantity === 0} onClick={() => updateQuantity(game.GameID, quantity - 1)}> - </Button>
+
+                        <Button disabled={quantity === 0} onClick={() => removeFromCart(game.GameID)}>Remove from cart </Button>
                     </>
-                ) : (
+                )}
+
+                {token && (role === "admin" || role === "employee") && (
+
+                    <h3>Only customers can add games to their cart</h3>)}
+                    
+                {(!token || !role) && (
                     <h3>Please log in to add games to your cart</h3>
                 )}
             </div>

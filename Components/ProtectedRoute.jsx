@@ -1,11 +1,18 @@
-import { Navigate} from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 import { useAuth } from '../Context/AuthContext';
 
 
+export default function ProtectedRoute({ children, allowedRoles }) {
 
-export default function ProtectedRoute({children}){
 
-    const {token} = useAuth()
+    const { token, role } = useAuth()
+    
+    if (!token || !role ) {
+        return <Navigate to="/login" replace />
+    }
+    if(!allowedRoles.includes(role)){
+        return <Navigate to="/access-denied" replace />
+    }
 
-    return token ? children:<Navigate to="/login" replace/>
+    return children
 }
