@@ -15,6 +15,7 @@ import StaffLoginPage from '../Pages/StaffLoginPage.jsx';
 import ManageOrdersPage from '../Pages/ManageOrdersPage.jsx';
 import ManageGamesPage from '../Pages/ManageGamesPage.jsx';
 import ManageWorkersPage from '../Pages/ManageWorkersPage.jsx';
+import Footer from "../Components/Footer.jsx"
 
 
 
@@ -55,7 +56,7 @@ function App() {
           <ManageWorkersPage/>
         </ProtectedRoute>} />
       </Routes>
-      
+       <Footer/>
     </>
   )
 }

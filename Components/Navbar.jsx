@@ -15,9 +15,11 @@ export default function Navbar() {
 
     return (
 
-        <nav className="flex items-center justify-between  bg-surface border-b border-border  px-8 py-4">
-            <Link to="/" className="text-2xl font-bold tracking-wider">    GAME<span className="text-primary">STORE</span></Link>
-            <div className="flex items-center gap-6">
+        <nav className="flex flex-wrap items-center justify-between
+            gap-4 bg-surface border-b border-border
+            px-4 md:px-8 py-4">
+            <Link to="/" className="text-2xl font-bold tracking-wider"> GAME<span className="text-primary">STORE</span></Link>
+            <div className="flex flex-wrap items-center gap-3 md:gap-6">
                 <NavLink to="/" end className={navStyle}>Home </NavLink>
 
                 <NavLink to="/games" className={navStyle}>Games</NavLink>
@@ -45,7 +47,7 @@ export default function Navbar() {
                     )
                 }
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-2 md:gap-4">
                 <span className="text-xs text-muted border border-border
                  rounded-full px-3 py-1">
                     {token && role ? "Logged in" : "Guest"}
@@ -54,8 +56,18 @@ export default function Navbar() {
                 {(!token || !role) && (
                     <>
                         <NavLink to="/register" className={navStyle}>Register</NavLink>
-                        <NavLink to="/login" className={navStyle}>Login</NavLink>
-                        <NavLink to="/staff-login" className={navStyle}>Staff Login</NavLink>
+                        <NavLink to="/login" className="bg-primary text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-primary/80 transition-colors duration-200"
+                        >
+                            Login
+                        </NavLink>
+                        <NavLink
+                            to="/staff-login"
+                            className="border border-border text-muted px-4 py-2
+                            rounded-lg text-sm font-medium hover:border-primary
+                             hover:text-primary transition-colors duration-200"
+                        >
+                            Staff Login
+                        </NavLink>
                     </>
                 )}
 
