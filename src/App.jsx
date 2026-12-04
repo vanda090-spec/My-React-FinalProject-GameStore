@@ -14,6 +14,7 @@ import AccessDeniedPage from '../Pages/AccessDeniedPage.jsx';
 import StaffLoginPage from '../Pages/StaffLoginPage.jsx';
 import ManageOrdersPage from '../Pages/ManageOrdersPage.jsx';
 import ManageGamesPage from '../Pages/ManageGamesPage.jsx';
+import ManageWorkersPage from '../Pages/ManageWorkersPage.jsx';
 
 
 
@@ -49,6 +50,9 @@ function App() {
         </ProtectedRoute>} />
         <Route path="/manage-games" element={<ProtectedRoute allowedRoles={["admin"]}>
           <ManageGamesPage/>
+        </ProtectedRoute>} />
+        <Route path="/manage-workers" element={<ProtectedRoute allowedRoles={["admin"]}>
+          <ManageWorkersPage/>
         </ProtectedRoute>} />
       </Routes>
       

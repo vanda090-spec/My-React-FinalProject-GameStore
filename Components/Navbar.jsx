@@ -26,12 +26,16 @@ export default function Navbar() {
             {token && (role==="admin" || role==="employee") && (
 
                     <Link to="/manage-orders">Manage Orders</Link>
+                    
             )
             }
 
             {token && role==="admin" && 
             (
+               <>
                 <Link to="/manage-games">Manage Games</Link>
+                <Link to="/manage-workers">Manage Workers</Link>
+               </>
             )
             }
 
