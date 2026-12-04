@@ -1,7 +1,8 @@
 import { useGames } from '../Hooks/useGames.jsx';
 import { Link } from "react-router-dom";
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import Pagination from '../Components/Pagination.jsx';
+
 
 
 export default function GamesPage() {
@@ -11,6 +12,13 @@ export default function GamesPage() {
     const [category, setCategory] = useState("")
     const [currentPage, setCurrentPage] = useState(1)
     const gamesPerPage = 3
+
+    const categories = useMemo(() => {
+        return [...new Set(games.map((g) => g.GameCategory))]
+    }, [games])
+    const filteredGames = useMemo(() => {
+        return games.filter((g) => g.GameName.toLowerCase().includes(search.toLowerCase()) && (category === "" || g.GameCategory === category))
+    }, [games, search, category])
 
 
     if (loading) {
@@ -22,7 +30,6 @@ export default function GamesPage() {
     if (games.length === 0) {
         return <h1>No games found</h1>
     }
-    const filteredGames = games.filter((g) => g.GameName.toLowerCase().includes(search.toLowerCase()) && (category === "" || g.GameCategory === category))
     const totalPage = Math.ceil(filteredGames.length / gamesPerPage)
     const startIndex = (currentPage - 1) * gamesPerPage
     const endIndex = startIndex + gamesPerPage
@@ -41,9 +48,9 @@ export default function GamesPage() {
                 setCurrentPage(1)
             }}>
                 <option value="">All Categories</option>
-                <option value="Survival">Survival</option>
-                <option value="Action">Action</option>
-                <option value="MMORPG">MMORPG</option>
+                {categories.map((c) => (
+                    <option key={c} value={c}>{c}</option>
+                ))}
             </select>
 
             {paginationGames.map((u) => (
