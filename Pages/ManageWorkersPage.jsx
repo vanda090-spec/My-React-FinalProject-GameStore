@@ -3,6 +3,7 @@ import AddWorkerForm from "../Components/AddWorkerForm";
 import { useState } from "react";
 import Button from "@mui/material/Button";
 import { useAxios } from "../Services/GameStore";
+import EditWorkerForm from "../Components/EditWorkerForm";
 
 export default function ManageWorkersPage() {
 
@@ -10,6 +11,7 @@ export default function ManageWorkersPage() {
     const [workerToDelete, setWorkerToDelete] = useState(null)
     const [deleteLoading, setDeleteLoading] = useState(false)
     const [deleteError, setDeleteError] = useState("")
+    const [selectedWorker, setSelectedWorker] = useState(null)
     const api = useAxios()
 
 
@@ -19,19 +21,19 @@ export default function ManageWorkersPage() {
         <h1>Role:{w.WorkerRole}</h1>
         <h1>Salary:{w.WorkerSalary}</h1>
         <h1>Email:{w.WorkerEmail}</h1>
-
-        <Button
-            onClick={() => setWorkerToDelete(w)}
-            disabled={deleteLoading}
-        >
-            Delete
-        </Button>
+        <Button onClick={() => setSelectedWorker(w)} disabled={deleteLoading}>Edit</Button>
+        <Button onClick={() => setWorkerToDelete(w)} disabled={deleteLoading}>Delete </Button>
     </div>)
+
     const handleDelete = (workerID) => {
         setDeleteLoading(true)
         setDeleteError("")
         api.delete(`/main/workers/${workerID}`)
             .then(() => {
+                if (selectedWorker?.WorkerID === workerID) {
+                    setSelectedWorker(null)
+                }
+
                 setWorkerToDelete(null)
                 refreshWorkers()
             })
@@ -50,6 +52,14 @@ export default function ManageWorkersPage() {
     return (
         <>
             <AddWorkerForm onWorkerAdded={refreshWorkers} />
+            {selectedWorker !== null && (
+                <EditWorkerForm
+                    key={selectedWorker.WorkerID}
+                    selectedWorker={selectedWorker}
+                    onWorkerUpdated={refreshWorkers}
+                    onCancel={() => setSelectedWorker(null)}
+                />
+            )}
             {workerToDelete !== null && (
                 <>
                     {deleteError && <h3>{deleteError}</h3>}
