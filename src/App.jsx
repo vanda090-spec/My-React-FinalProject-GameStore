@@ -12,6 +12,7 @@ import CartPage from '../Pages/CartPage';
 import OrdersPage from '../Pages/OrdersPage.jsx';
 import AccessDeniedPage from '../Pages/AccessDeniedPage.jsx';
 import StaffLoginPage from '../Pages/StaffLoginPage.jsx';
+import ManageOrdersPage from '../Pages/ManageOrdersPage.jsx';
 
 
 
@@ -41,7 +42,11 @@ function App() {
         <Route path="/cart" element={<ProtectedRoute allowedRoles={["customer"]}>
           <CartPage />
         </ProtectedRoute>} />
+        <Route path="/manage-orders" element={<ProtectedRoute allowedRoles={["admin","employee"]}>
+          <ManageOrdersPage/>
+        </ProtectedRoute>} />
       </Routes>
+      
     </>
   )
 }

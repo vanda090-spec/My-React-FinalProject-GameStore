@@ -23,6 +23,15 @@ export default function Navbar() {
                 </>
             )}
 
+            {token && (role==="admin" || role==="employee") && (
+
+                <>
+                    <Link to="/manage-orders">Manage Orders</Link>
+                </>
+            )
+
+            }
+
             {(!token || !role) && (
                 <>
                     <Link to="/register">Register</Link>
@@ -30,6 +39,7 @@ export default function Navbar() {
                     <Link to="/staff-login">Staff Login</Link>
                 </>
             )}
+            
 
             {token && (
                 <Button onClick={logout}>Logout</Button>
