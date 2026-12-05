@@ -49,13 +49,84 @@ export default function StaffLoginForm() {
 
 
     return (
-        <div className="flex justify-center">
-            {error}
-            <form onSubmit={handleLogin}><h1>Email:<input type="email" name="WorkerEmail" value={worker.WorkerEmail} onChange={handleChange}></input></h1>
-                <h1>Password:<input type="password" name="WorkerPassword" value={worker.WorkerPassword} onChange={handleChange}></input></h1>
-                <Button type="submit" disabled={loading} >{loading ? "Logging in..." : "Enter"}</Button>
-            </form>
+        <div className="w-full">
 
+            {error && (
+                <div className="bg-danger/10 border border-danger/30
+                     text-danger text-sm rounded-lg p-3 mb-5"
+                    role="alert">
+                    {error}
+                </div>
+            )}
+
+            <form onSubmit={handleLogin} className="space-y-5">
+
+                <div>
+                    <label htmlFor="WorkerEmail"
+                        className="block text-sm font-medium mb-2">
+                        Email:
+                    </label>
+
+                    <input
+                        id="WorkerEmail"
+                        type="email"
+                        name="WorkerEmail"
+                        value={worker.WorkerEmail}
+                        onChange={handleChange}
+                        placeholder="Enter your email"
+                        className="w-full bg-background border border-border
+                    rounded-lg px-4 py-3 outline-none
+                    focus:border-primary transition-colors"
+                    />
+                </div>
+
+                <div>
+                    <label htmlFor="WorkerPassword"
+                        className="block text-sm font-medium mb-2">
+                        Password:
+                    </label>
+
+                    <input
+                        id="WorkerPassword"
+                        type="password"
+                        name="WorkerPassword"
+                        value={worker.WorkerPassword}
+                        onChange={handleChange}
+                        placeholder="Enter your password"
+                        className="w-full bg-background border border-border
+                    rounded-lg px-4 py-3 outline-none
+                    focus:border-primary transition-colors"
+                    />
+                </div>
+
+                <Button
+                    type="submit"
+                    disabled={loading}
+                    variant="contained"
+                    fullWidth
+                    sx={{
+                        backgroundColor: "var(--color-primary)",
+                        color: "white",
+                        borderRadius: "8px",
+                        textTransform: "none",
+                        padding: "12px",
+                        fontWeight: 600,
+
+                        "&:hover": {
+                            backgroundColor: "var(--color-primary)",
+                            opacity: 0.85
+                        },
+
+                        "&.Mui-disabled": {
+                            backgroundColor: "var(--color-border)",
+                            color: "var(--color-muted)"
+                        }
+                    }}
+                >
+                    {loading ? "Logging in..." : "Login"}
+                </Button>
+
+            </form>
         </div>
     )
 }

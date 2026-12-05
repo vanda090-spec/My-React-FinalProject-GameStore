@@ -2,7 +2,7 @@ import { useState } from "react";
 import Button from "@mui/material/Button";
 import { useAxios } from "../Services/GameStore";
 import { useAuth } from "../Context/AuthContext"
-import { useNavigate } from "react-router-dom";
+import { useNavigate} from "react-router-dom";
 
 export default function LoginForm() {
     const [user, setUser] = useState({
@@ -49,13 +49,79 @@ export default function LoginForm() {
 
 
     return (
-        <div className="flex justify-center">
-            {error}
-            <form onSubmit={handleLogin}><h1>Username:<input type="text" name="userName" value={user.userName} onChange={handleChange}></input></h1>
-                <h1>Password:<input type="password" name="userPassword" value={user.userPassword} onChange={handleChange}></input></h1>
-                <Button type="submit" disabled={loading} >{loading ? "Logging in..." : "Enter"}</Button>
-            </form>
+        <div className="w-full">
 
+            {error && (
+
+                <div className="bg-danger/10 border border-danger/30
+                    text-danger text-sm rounded-lg p-3 mb-5"
+                    role="alert">
+                    {error}
+                </div>
+            )}
+
+            <form onSubmit={handleLogin} className="space-y-5">
+                <div>
+                    <label htmlFor="userName"
+                        className="block text-sm font-medium mb-2">
+                        Username:
+                    </label>
+
+                    <input
+                        id="userName"
+                        type="text"
+                        name="userName"
+                        value={user.userName}
+                        onChange={handleChange}
+                        placeholder="Enter your username"
+                        className="w-full bg-background border border-border
+                     rounded-lg px-4 py-3 outline-none
+                      focus:border-primary transition-colors"
+                    />
+                    <label htmlFor="userPassword"
+                        className="block text-sm font-medium mb-2">
+                        Password:
+                    </label>
+                </div>
+
+                <input
+                    id="userPassword"
+                    type="password"
+                    name="userPassword"
+                    value={user.userPassword}
+                    onChange={handleChange}
+                    placeholder="Enter your password"
+                    className="w-full bg-background border border-border
+                     rounded-lg px-4 py-3 outline-none
+                      focus:border-primary transition-colors"
+                />
+                <Button
+                    type="submit"
+                    disabled={loading}
+                    variant="contained"
+                    fullWidth
+                    sx={{
+                        backgroundColor: "var(--color-primary)",
+                        color: "white",
+                        borderRadius: "8px",
+                        textTransform: "none",
+                        padding: "12px",
+                        fontWeight: 600,
+
+                        "&:hover": {
+                            backgroundColor: "var(--color-primary)",
+                            opacity: 0.85
+                        },
+
+                        "&.Mui-disabled": {
+                            backgroundColor: "var(--color-border)",
+                            color: "var(--color-muted)"
+                        }
+                    }}
+                >
+                    {loading ? "Logging in..." : "Login"}
+                </Button>
+            </form>
         </div>
     )
 }
