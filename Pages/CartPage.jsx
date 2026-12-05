@@ -2,6 +2,8 @@ import { useCart } from "../Context/CartContext";
 import { Button } from '@mui/material';
 import { useAxios } from "../Services/GameStore";
 import { useState } from "react";
+import { getGameImage } from "../utils/getGameImage";
+import { Link } from "react-router-dom";
 
 export default function CartPage() {
     const { cart, removeFromCart, updateQuantity, getTotalPrice, clearCart } = useCart()
@@ -33,36 +35,259 @@ export default function CartPage() {
 
     if (cart.length === 0) {
         return (
-            <>
-                {success && <h1>{success}</h1>}
-                <h1>Your cart is Empty</h1>
-            </>
+            <main className="max-w-7xl mx-auto px-4 md:px-8 py-8">
+
+                {success && (
+                    <div className="bg-success/10 border border-success/30
+                    text-success rounded-lg p-4 mb-6"
+                        role="status">
+                        {success}
+                    </div>
+                )}
+
+                <div className="bg-surface border border-border
+                rounded-xl text-center py-16 px-6">
+
+                    <h1 className="text-2xl font-bold">
+                        Your cart is empty
+                    </h1>
+
+                    <p className="text-muted mt-3">
+                        Explore our collection and find your next game.
+                    </p>
+
+                    <Link to="/games"
+                        className="inline-block bg-primary text-white
+                    rounded-lg px-6 py-3 mt-6 font-medium
+                    hover:bg-primary/80 transition-colors">
+                        Browse Games
+                    </Link>
+
+                </div>
+            </main>
         )
     }
+
+    const quantityButtonStyle = {
+        color: "var(--color-primary)",
+        borderColor: "var(--color-primary)",
+        borderRadius: "8px",
+        minWidth: "40px",
+
+        "&:hover": {
+            backgroundColor: "var(--color-primary)",
+            color: "white",
+            borderColor: "var(--color-primary)"
+        },
+
+        "&.Mui-disabled": {
+            color: "var(--color-muted)",
+            borderColor: "var(--color-border)"
+        }
+    }
+
     return (
-        <>
-            {error && <h1>{error}</h1>}
+        <main className="max-w-7xl mx-auto px-4 md:px-8 py-8">
+
+            <div className="mb-8">
+
+                <p className="text-secondary text-sm font-semibold
+            tracking-widest uppercase mb-3">
+                    Your Collection
+                </p>
+
+                <h1 className="text-3xl md:text-5xl font-bold">
+                    Shopping <span className="text-primary">Cart</span>
+                </h1>
+
+                <p className="text-muted mt-3">
+                    Review your games before checkout.
+                </p>
+
+            </div>
+
+            {error && (
+                <div className="bg-danger/10 border border-danger/30
+        text-danger rounded-lg p-4 mb-6 text-sm"
+                    role="alert">
+                    {error}
+                </div>
+            )}
 
             {cart.map((g) => {
-                return <div key={g.GameID}>
-                    <h1>Name:{g.GameName}</h1>
-                    <h1> Price:{g.GamePrice}$</h1>
-                    <h1>Item Total: {(g.GamePrice * g.quantity).toFixed(2)}$</h1>
-                    <div>
-                        Quantity:{g.quantity}
-                        <Button disabled={loading} onClick={() => updateQuantity(g.GameID, g.quantity + 1)}>+</Button>
-                        <Button disabled={loading} onClick={() => updateQuantity(g.GameID, g.quantity - 1)}>-</Button>
-                    </div>
-                    <div>
-                        <Button disabled={loading} onClick={() => removeFromCart(g.GameID)}>Remove</Button>
+                return <div key={g.GameID}
+                    className="bg-surface border border-border
+                     rounded-xl p-4 md:p-6 mb-4
+                    flex flex-col sm:flex-row gap-6">
+
+
+                    <img
+                        className="w-28 aspect-[3/4] object-cover
+                     rounded-lg border border-border"
+                        src={getGameImage(g.GameName)}
+                        alt={g.GameName}
+                        onError={(e) => {
+                            if (!e.currentTarget.src.endsWith("/GamesPic/default.jpg")) {
+                                e.currentTarget.src = "/GamesPic/default.jpg"
+                            }
+                        }}
+                    />
+                    <div className="flex-1">
+                        <h2 className="text-xl font-bold">
+                            {g.GameName}
+                        </h2>
+
+                        <p className="text-muted text-sm mt-2">
+                            Unit price: ${Number(g.GamePrice).toFixed(2)}
+                        </p>
+
+                        <p className="text-primary text-lg font-semibold mt-2">
+                            Item Total: ${(g.GamePrice * g.quantity).toFixed(2)}
+                        </p>
+
+                        <div className="flex items-center gap-3 mt-4">
+
+                            <span className="text-muted text-sm">
+                                Quantity:
+                            </span>
+
+                            <Button
+                                disabled={loading}
+                                variant="outlined"
+                                sx={quantityButtonStyle}
+                                onClick={() => updateQuantity(g.GameID, g.quantity - 1)}
+                            >
+                                -
+                            </Button>
+
+                            <span className="font-semibold">
+                                {g.quantity}
+                            </span>
+
+                            <Button
+                                disabled={loading}
+                                variant="outlined"
+                                sx={quantityButtonStyle}
+                                onClick={() => updateQuantity(g.GameID, g.quantity + 1)}
+                            >
+                                +
+                            </Button>
+
+                        </div>
+
+                        <div className="mt-3">
+                            <Button
+                                disabled={loading}
+                                onClick={() => removeFromCart(g.GameID)}
+                                sx={{
+                                    color: "var(--color-danger)",
+                                    textTransform: "none",
+                                    borderRadius: "8px",
+                                    padding: "6px 12px",
+
+                                    "&:hover": {
+                                        backgroundColor: "#EF444410"
+                                    },
+
+                                    "&.Mui-disabled": {
+                                        color: "var(--color-muted)"
+                                    }
+                                }}
+                            >
+                                Remove
+                            </Button>
+                        </div>
+
                     </div>
                 </div>
 
             })}
-            <h1>Total cart price: {getTotalPrice().toFixed(2)}$</h1>
-            <Button disabled={loading} onClick={() => clearCart()}>Clear Cart</Button>
-            <Button disabled={loading} onClick={handleCheckout}> {loading ? "Processing..." : "Checkout"}</Button>
 
-        </>
+            <div className="bg-surface border border-border
+                 rounded-xl p-6 mt-8">
+
+                <h2 className="text-2xl font-bold mb-6">
+                    Order Summary
+                </h2>
+
+                <div className="flex items-center justify-between">
+                    <span className="text-muted">
+                        Total Items
+                    </span>
+
+                    <span className="font-semibold">
+                        {cart.reduce((sum, g) => sum + g.quantity, 0)}
+                    </span>
+                </div>
+
+                <div className="border-t border-border my-4"></div>
+
+                <div className="flex items-center justify-between">
+                    <span className="text-lg font-semibold">
+                        Total Price
+                    </span>
+
+                    <span className="text-primary text-2xl font-bold">
+                        ${getTotalPrice().toFixed(2)}
+                    </span>
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-3 mt-6">
+                    <Button
+                        disabled={loading}
+                        onClick={() => clearCart()}
+                        variant="outlined"
+                        sx={{
+                            color: "var(--color-danger)",
+                            borderColor: "var(--color-danger)",
+                            borderRadius: "8px",
+                            textTransform: "none",
+                            padding: "12px 24px",
+
+                            "&:hover": {
+                                backgroundColor: "#EF444410",
+                                borderColor: "var(--color-danger)"
+                            },
+
+                            "&.Mui-disabled": {
+                                color: "var(--color-muted)",
+                                borderColor: "var(--color-border)"
+                            }
+                        }}
+                    >
+                        Clear Cart
+                    </Button>
+
+                    <Button
+                        disabled={loading}
+                        onClick={handleCheckout}
+                        variant="contained"
+                        sx={{
+                            flex: 1,
+                            backgroundColor: "var(--color-primary)",
+                            color: "white",
+                            borderRadius: "8px",
+                            textTransform: "none",
+                            padding: "12px",
+                            fontWeight: 600,
+
+                            "&:hover": {
+                                backgroundColor: "var(--color-primary)",
+                                opacity: 0.85
+                            },
+
+                            "&.Mui-disabled": {
+                                backgroundColor: "var(--color-border)",
+                                color: "var(--color-muted)"
+                            }
+                        }}
+                    >
+                        {loading ? "Processing..." : "Checkout"}
+                    </Button>
+                </div>
+
+            </div>
+
+        </main>
     )
 }
