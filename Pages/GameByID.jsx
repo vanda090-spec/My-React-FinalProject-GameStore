@@ -1,8 +1,12 @@
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { useGameById } from '../Hooks/useGameById';
 import { useCart } from '../Context/CartContext';
 import { useAuth } from '../Context/AuthContext';
 import Button from "@mui/material/Button";
+import { getGameImage } from "../utils/getGameImage";
+import LoadingSpinner from "../Components/LoadingSpinner.jsx";
+import ErrorMessage from "../Components/ErrorMessage.jsx";
+import EmptyState from "../Components/EmptyState.jsx";
 
 export default function GamesById() {
     const { id } = useParams();
@@ -12,44 +16,176 @@ export default function GamesById() {
 
 
     if (loading) {
-        return <h1>Loading...</h1>
+        return <LoadingSpinner message="Loading game details..." />
     }
     if (error) {
-        return <h1>{error}</h1>
+        return <ErrorMessage message={error} />
     }
     if (game === null) {
-        return <h1>Game not found</h1>
+        return (
+            <main className="max-w-7xl mx-auto px-4 md:px-8 py-8">
+                <EmptyState
+                    title="Game not found"
+                    message="The requested game does not exist."
+                />
+            </main>
+        )
     }
     const quantity = cart.find((c) => c.GameID === game.GameID)?.quantity ?? 0
     return (
-        <>
-            <div>
-                <h1>Game Name:{game.GameName}</h1>
-                <h1>Game Price:{game.GamePrice}$</h1>
-                <h1>Game Category:{game.GameCategory}</h1>
 
-                {token && role === "customer" && (
-                    <>
-                        <h1>Quantity:{quantity}</h1>
-                        <h1>Total cart price: {getTotalPrice().toFixed(2)}$</h1>
+        <main className="max-w-7xl mx-auto px-4 md:px-8 py-8">
+            <Link to="/games"
+                className="inline-block text-primary text-sm font-medium
+                hover:text-secondary transition-colors mb-8">
 
-                        <Button onClick={() => addToCart(game)}> Add to Cart +   </Button>
+                Back to Games
 
-                        <Button disabled={quantity === 0} onClick={() => updateQuantity(game.GameID, quantity - 1)}> - </Button>
+            </Link>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <img
+                    className="w-full max-w-sm mx-auto aspect-[3/4]
+                     object-cover rounded-xl border border-border"
+                    src={getGameImage(game.GameName)}
+                    alt={game.GameName}
+                    onError={(e) => {
+                        if (!e.currentTarget.src.endsWith("/GamesPic/default.jpg")) {
+                            e.currentTarget.src = "/GamesPic/default.jpg"
+                        }
+                    }}
+                />
+                <div className="bg-surface border border-border rounded-xl p-6 md:p-8">
+                    <p className="text-secondary text-sm font-semibold
+                         uppercase tracking-wider mb-3">
+                        {game.GameCategory}
+                    </p>
 
-                        <Button disabled={quantity === 0} onClick={() => removeFromCart(game.GameID)}>Remove from cart </Button>
-                    </>
-                )}
+                    <h1 className="text-3xl md:text-5xl font-bold">
+                        {game.GameName}
+                    </h1>
 
-                {token && (role === "admin" || role === "employee") && (
+                    <p className="text-primary text-3xl font-bold mt-6">
+                        ${Number(game.GamePrice).toFixed(2)}
+                    </p>
 
-                    <h3>Only customers can add games to their cart</h3>)}
-                    
-                {(!token || !role) && (
-                    <h3>Please log in to add games to your cart</h3>
-                )}
+                    {token && role === "customer" && (
+                        <>
+                            <div className="bg-background border border-border rounded-xl p-5 mb-6 space-y-4">
+
+                                <div className="flex items-center justify-between">
+                                    <p className="text-muted">Quantity</p>
+                                    <p className="font-bold">{quantity}</p>
+                                </div>
+
+                                <div className="flex items-center justify-between">
+                                    <p className="text-muted">Total cart price</p>
+                                    <p className="text-primary text-xl font-bold">
+                                        ${getTotalPrice().toFixed(2)}
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <div className="flex items-stretch gap-3 mb-3">
+                                <Button
+                                    onClick={() => addToCart(game)}
+                                    variant="contained"
+                                    sx={{
+                                        backgroundColor: "var(--color-primary)",
+                                        color: "white",
+                                        borderRadius: "8px",
+                                        textTransform: "none",
+                                        padding: "12px 24px",
+                                        flex: 1,
+                                        "&:hover": {
+                                            backgroundColor: "var(--color-primary)",
+                                            opacity: 0.85
+                                        }
+                                    }}
+                                >
+                                    Add to Cart +
+                                </Button>
+
+                                <Button
+                                    disabled={quantity === 0}
+                                    onClick={() => updateQuantity(game.GameID, quantity - 1)}
+                                    variant="outlined"
+                                    sx={{
+                                        color: "var(--color-primary)",
+                                        borderColor: "var(--color-primary)",
+                                        borderRadius: "8px",
+                                        minWidth: "48px",
+                                        "&:hover": {
+                                            backgroundColor: "var(--color-primary)",
+                                            color: "white",
+                                            borderColor: "var(--color-primary)"
+                                        },
+                                        "&.Mui-disabled": {
+                                            color: "var(--color-muted)",
+                                            borderColor: "var(--color-border)",
+                                            opacity: 0.5
+                                        }
+                                    }}
+                                >
+                                    -
+                                </Button>
+                            </div>
+
+                            <Button
+                                disabled={quantity === 0}
+                                onClick={() => removeFromCart(game.GameID)}
+                                variant="outlined"
+                                fullWidth
+                                sx={{
+                                    color: "var(--color-danger)",
+                                    borderColor: "var(--color-danger)",
+                                    borderRadius: "8px",
+                                    textTransform: "none",
+                                    padding: "10px 20px",
+
+                                    "&:hover": {
+                                        backgroundColor: "var(--color-danger)",
+                                        color: "white",
+                                        borderColor: "var(--color-danger)"
+                                    },
+
+                                    "&.Mui-disabled": {
+                                        color: "var(--color-muted)",
+                                        borderColor: "var(--color-border)",
+                                        opacity: 0.5
+                                    }
+                                }}
+                            >
+                                Remove from Cart
+                            </Button>
+                        </>
+                    )}
+                    {token && (role === "admin" || role === "employee") && (
+                        <div className="bg-background border border-border  rounded-lg p-4">
+
+                            <p className="text-muted text-sm">
+                                Only customers can add games to their cart.
+                            </p>
+
+                        </div>
+                    )}
+
+                    {(!token || !role) && (
+                        <div className="bg-background border border-border rounded-lg p-4">
+
+                            <p className="text-muted text-sm mb-4">
+                                Please log in to add games to your cart.
+                            </p>
+
+                            <Link to="/login" className="block text-center bg-primary text-white rounded-lg py-3 font-medium hover:bg-primary/80 transition-colors">
+                                Login
+                            </Link>
+
+                        </div>
+                    )}
+                </div>
             </div>
-        </>
+        </main>
     )
 }
 

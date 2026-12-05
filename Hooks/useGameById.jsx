@@ -22,17 +22,17 @@ export function useGameById(id) {
                 setGame(response?.data?.gameId ?? null)
             })
             .catch((error) => {
-                if(error.response?.status===404){
-                     setError("Game not found")
+                if (error.response?.status === 404) {
+                    setGame(null)
                 }
-                else{
+                else {
                     setError(error.response?.data?.message || error.message)
                 }
             })
-              .finally(() => {
+            .finally(() => {
                 setLoading(false)
             })
-    },[api,id])
+    }, [api, id])
 
     return { game, loading, error }
 }
