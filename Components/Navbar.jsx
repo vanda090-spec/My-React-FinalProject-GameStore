@@ -6,6 +6,9 @@ import Button from "@mui/material/Button";
 export default function Navbar() {
 
     const { token, role, logout } = useAuth()
+
+    const isAuthenticated = Boolean(token && role)
+
     const navStyle = ({ isActive }) =>
         `text-sm font-medium transition-colors duration-200
     ${isActive
@@ -50,10 +53,10 @@ export default function Navbar() {
             <div className="flex flex-wrap items-center gap-2 md:gap-4">
                 <span className="text-xs text-muted border border-border
                  rounded-full px-3 py-1">
-                    {token && role ? "Logged in" : "Guest"}
+                    {isAuthenticated ? "Logged in" : "Guest"}
                 </span>
 
-                {(!token || !role) && (
+                {!isAuthenticated && (
                     <>
                         <NavLink to="/register" className={navStyle}>Register</NavLink>
                         <NavLink to="/login" className="bg-primary text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-primary/80 transition-colors duration-200"
@@ -72,7 +75,7 @@ export default function Navbar() {
                 )}
 
 
-                {token && (
+                {isAuthenticated && (
                     <Button
                         onClick={logout}
                         variant="outlined"
