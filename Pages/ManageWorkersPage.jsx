@@ -158,17 +158,29 @@ export default function ManageWorkersPage() {
                 <div className="fixed inset-0 z-50 flex items-center
                 justify-center bg-black/70 backdrop-blur-sm px-4">
 
-                    <div className="bg-surface border border-border
-                                     rounded-xl p-6 w-full max-w-md">
+                    <div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="delete-worker-dialog-title"
+                        className="bg-surface border border-border
+                         rounded-xl p-6 w-full max-w-md"
+                    >
 
                         {deleteError && (
-                            <div className="bg-red-500/10 border border-red-500/30
-                                            text-red-400 rounded-lg p-3 mb-4 text-sm">
+
+                            <div
+                                role="alert"
+                                className="bg-red-500/10 border border-red-500/30
+                                 text-red-400 rounded-lg p-3 mb-4 text-sm"
+                            >
                                 {deleteError}
                             </div>
                         )}
 
-                        <h2 className="text-xl font-bold mb-4">
+                        <h2
+                            id="delete-worker-dialog-title"
+                            className="text-xl font-bold mb-4"
+                        >
                             Delete Worker
                         </h2>
 
