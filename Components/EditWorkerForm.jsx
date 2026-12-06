@@ -70,7 +70,7 @@ export default function EditWorkerForm({ selectedWorker, onWorkerUpdated, onCanc
 
             {error && (
                 <div className="bg-red-500/10 border border-red-500/30
-                    text-red-500 rounded-lg p-3 mb-6 text-sm">
+                    text-red-400 rounded-lg p-3 mb-6 text-sm">
                     {error}
                 </div>
             )}
