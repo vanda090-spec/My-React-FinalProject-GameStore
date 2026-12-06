@@ -2,6 +2,7 @@ import { useOrders } from "../Hooks/useOrders";
 import { getGameImage } from "../utils/getGameImage";
 import LoadingSpinner from "../Components/LoadingSpinner";
 import { Link } from "react-router-dom";
+import ErrorMessage from "../Components/ErrorMessage";
 
 export default function OrdersPage() {
 
@@ -13,19 +14,10 @@ export default function OrdersPage() {
 
     if (error) {
         return (
-            <div className="max-w-7xl mx-auto px-4 md:px-8 py-8">
-                <div className="bg-danger/10 border border-danger/30
-                text-danger rounded-xl p-6 text-center"
-                    role="alert">
-
-                    <h2 className="text-xl font-bold mb-2">
-                        Unable to load orders
-                    </h2>
-
-                    <p>{error}</p>
-
-                </div>
-            </div>
+            <ErrorMessage
+                title="Unable to load orders"
+                message={error}
+            />
         )
     }
 
