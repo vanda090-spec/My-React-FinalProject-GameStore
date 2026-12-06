@@ -2,7 +2,7 @@ import { useState } from "react";
 import Button from "@mui/material/Button";
 import { useAxios } from "../Services/GameStore";
 import { useAuth } from "../Context/AuthContext"
-import { useNavigate} from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 export default function LoginForm() {
     const [user, setUser] = useState({
@@ -74,27 +74,33 @@ export default function LoginForm() {
                         value={user.userName}
                         onChange={handleChange}
                         placeholder="Enter your username"
+                        autoComplete="username"
                         className="w-full bg-background border border-border
                      rounded-lg px-4 py-3 outline-none
                       focus:border-primary transition-colors"
                     />
+                </div>
+                <div>
+
                     <label htmlFor="userPassword"
                         className="block text-sm font-medium mb-2">
                         Password:
                     </label>
-                </div>
-
-                <input
-                    id="userPassword"
-                    type="password"
-                    name="userPassword"
-                    value={user.userPassword}
-                    onChange={handleChange}
-                    placeholder="Enter your password"
-                    className="w-full bg-background border border-border
+                    <input
+                        id="userPassword"
+                        type="password"
+                        name="userPassword"
+                        value={user.userPassword}
+                        onChange={handleChange}
+                        placeholder="Enter your password"
+                        autoComplete="current-password"
+                        className="w-full bg-background border border-border
                      rounded-lg px-4 py-3 outline-none
                       focus:border-primary transition-colors"
-                />
+                    />
+
+                </div>
+
                 <Button
                     type="submit"
                     disabled={loading}
