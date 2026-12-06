@@ -19,6 +19,7 @@ export default function GamesPage() {
     const categories = useMemo(() => {
         return [...new Set(games.map((g) => g.GameCategory))]
     }, [games])
+
     const filteredGames = useMemo(() => {
         return games.filter((g) => g.GameName.toLowerCase().includes(search.toLowerCase()) && (category === "" || g.GameCategory === category))
     }, [games, search, category])
@@ -30,6 +31,7 @@ export default function GamesPage() {
         return <ErrorMessage message={error} />
     }
     if (games.length === 0) {
+        
         return (
             <main className="max-w-7xl mx-auto px-4 md:px-8 py-8">
                 <EmptyState
