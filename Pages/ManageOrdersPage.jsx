@@ -1,5 +1,7 @@
 import { useAllOrders } from "../Hooks/useAllOrders"
 import LoadingSpinner from "../Components/LoadingSpinner";
+import ErrorMessage from "../Components/ErrorMessage";
+import EmptyState from "../Components/EmptyState";
 
 export default function ManageOrdersPage() {
 
@@ -11,41 +13,20 @@ export default function ManageOrdersPage() {
 
     if (error) {
         return (
-            <main className="max-w-7xl mx-auto px-4 md:px-8 py-8">
-                <div className="bg-danger/10 border border-danger/30
-                rounded-xl p-6 text-center text-danger"
-                    role="alert">
-
-                    <h2 className="text-xl font-bold">
-                        Unable to load orders
-                    </h2>
-
-                    <p className="mt-2 text-sm">
-                        {error}
-                    </p>
-
-                </div>
-            </main>
+            <ErrorMessage
+                title="Unable to load orders"
+                message={error}
+            />
         )
     }
 
     if (orders.length === 0) {
         return (
             <main className="max-w-7xl mx-auto px-4 md:px-8 py-8">
-
-                <div className="bg-surface border border-border
-                rounded-xl p-12 text-center">
-
-                    <h2 className="text-2xl font-bold">
-                        No orders yet
-                    </h2>
-
-                    <p className="text-muted mt-3">
-                        Customer orders will appear here.
-                    </p>
-
-                </div>
-
+                <EmptyState
+                    title="No orders yet"
+                    message="Customer orders will appear here."
+                />
             </main>
         )
     }
