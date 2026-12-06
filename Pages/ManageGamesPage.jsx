@@ -149,7 +149,13 @@ export default function ManageGamesPage() {
 
                 <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
 
-                    <div className="bg-surface border border-border rounded-xl p-6 w-full max-w-md shadow-2xl">
+                    <div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="delete-dialog-title"
+                        className="bg-surface border border-border
+                         rounded-xl p-6 w-full max-w-md shadow-2xl"
+                    >
 
                         {deleteError && (
                             <div
@@ -168,10 +174,7 @@ export default function ManageGamesPage() {
                             Delete Game
                         </h2>
 
-                        <p className="text-muted text-sm mb-2 "
-                            role="dialog"
-                            aria-modal="true"
-                            aria-labelledby="delete-dialog-title">
+                        <p className="text-muted text-sm mb-2">
                             Are you sure you want to delete{" "}
                             <span className="text-white font-semibold">
                                 {gameToDelete.GameName}
