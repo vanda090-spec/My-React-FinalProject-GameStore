@@ -74,6 +74,7 @@ export default function StaffLoginForm() {
                         value={worker.WorkerEmail}
                         onChange={handleChange}
                         placeholder="Enter your email"
+                        autoComplete="username"
                         className="w-full bg-background border border-border
                     rounded-lg px-4 py-3 outline-none
                     focus:border-primary transition-colors"
@@ -93,6 +94,7 @@ export default function StaffLoginForm() {
                         value={worker.WorkerPassword}
                         onChange={handleChange}
                         placeholder="Enter your password"
+                        autoComplete="current-password"
                         className="w-full bg-background border border-border
                     rounded-lg px-4 py-3 outline-none
                     focus:border-primary transition-colors"
