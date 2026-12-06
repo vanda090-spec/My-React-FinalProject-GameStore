@@ -61,16 +61,50 @@ export default function HomePage() {
                         View All
                     </Link>
                 </div >
+
                 {loading && (
-                    <p className="text-muted">Loading games...</p>
+                    <div className="bg-surface border border-border
+                    rounded-xl p-10 text-center">
+
+                        <h3 className="text-primary font-semibold mb-2">
+                            Loading games...
+                        </h3>
+
+                        <p className="text-muted text-sm">
+                            Please wait while we load our featured games.
+                        </p>
+
+                    </div>
                 )}
 
                 {error && (
-                    <p className="text-danger">{error}</p>
+                    <div className="bg-danger/10 border border-danger/30
+                    rounded-xl p-10 text-center">
+
+                        <h3 className="text-danger font-semibold mb-2">
+                            Failed to load games
+                        </h3>
+
+                        <p className="text-danger text-sm">
+                            {error}
+                        </p>
+
+                    </div>
                 )}
 
                 {!loading && !error && featuredGames.length === 0 && (
-                    <p className="text-muted">No games available</p>
+                    <div className="bg-surface border border-border
+                    rounded-xl p-10 text-center">
+
+                        <h3 className="font-semibold mb-2">
+                            No games available
+                        </h3>
+
+                        <p className="text-muted text-sm">
+                            Check back later for new games.
+                        </p>
+
+                    </div>
                 )}
 
                 {!loading && !error && featuredGames.length > 0 && (
