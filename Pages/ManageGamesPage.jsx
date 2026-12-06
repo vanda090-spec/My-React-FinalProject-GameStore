@@ -4,6 +4,9 @@ import AddGameForm from "../Components/AddGameForm";
 import EditGameForm from "../Components/EditGameForm";
 import Button from "@mui/material/Button";
 import { useAxios } from "../Services/GameStore";
+import EmptyState from "../Components/EmptyState";
+import ErrorMessage from "../Components/ErrorMessage";
+import LoadingSpinner from "../Components/LoadingSpinner";
 
 export default function ManageGamesPage() {
 
@@ -242,38 +245,27 @@ export default function ManageGamesPage() {
             )}
 
             {loading && (
-                <div className="bg-surface border border-border rounded-xl p-10 text-center mt-8">
-                    <p className="text-primary font-semibold">
-                        Loading games...
-                    </p>
-                    <p className="text-muted text-sm mt-2">
-                        Please wait while we load your game catalog.
-                    </p>
-                </div>
+                <LoadingSpinner
+                    message="Loading games..."
+                    compact={true}
+                />
             )}
 
             {error && (
-                <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-10 text-center mt-8">
-                    <h2 className="text-danger font-semibold">
-                        Failed to load games
-                    </h2>
-
-                    <p className="text-red-400 text-sm mt-2">
-                        {error}
-                    </p>
-                </div>
+                <ErrorMessage
+                    title="Failed to load games"
+                    message={error}
+                    compact={true}
+                />
             )}
 
             {!loading && !error && (
                 games.length === 0 ? (
-                    <div className="bg-surface border border-border rounded-xl p-10 text-center mt-8">
-                        <h2 className="text-white font-semibold">
-                            No games found
-                        </h2>
-
-                        <p className="text-muted text-sm mt-2">
-                            Add your first game to get started.
-                        </p>
+                    <div className="mt-8">
+                        <EmptyState
+                            title="No games found"
+                            message="Add your first game to get started."
+                        />
                     </div>
                 ) : (
                     <div className="overflow-x-auto bg-surface

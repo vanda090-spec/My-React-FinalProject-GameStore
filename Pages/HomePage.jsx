@@ -1,6 +1,9 @@
 import { useLocation, Link } from "react-router-dom";
 import { useGames } from "../Hooks/useGames";
 import GameCard from "../Components/GameCard";
+import EmptyState from "../Components/EmptyState";
+import ErrorMessage from "../Components/ErrorMessage";
+import LoadingSpinner from "../Components/LoadingSpinner";
 
 export default function HomePage() {
     const location = useLocation()
@@ -60,51 +63,27 @@ export default function HomePage() {
                               font-medium hover:text-secondary transition-colors">
                         View All
                     </Link>
+
                 </div >
-
                 {loading && (
-                    <div className="bg-surface border border-border
-                    rounded-xl p-10 text-center">
-
-                        <h3 className="text-primary font-semibold mb-2">
-                            Loading games...
-                        </h3>
-
-                        <p className="text-muted text-sm">
-                            Please wait while we load our featured games.
-                        </p>
-
-                    </div>
+                    <LoadingSpinner
+                        message="Loading games..."
+                        compact={true}
+                    />
                 )}
-
                 {error && (
-                    <div className="bg-danger/10 border border-danger/30
-                    rounded-xl p-10 text-center">
-
-                        <h3 className="text-danger font-semibold mb-2">
-                            Failed to load games
-                        </h3>
-
-                        <p className="text-danger text-sm">
-                            {error}
-                        </p>
-
-                    </div>
+                    <ErrorMessage
+                        title="Failed to load games"
+                        message={error}
+                        compact={true}
+                    />
                 )}
 
                 {!loading && !error && featuredGames.length === 0 && (
-                    <div className="bg-surface border border-border
-                    rounded-xl p-10 text-center">
-
-                        <h3 className="font-semibold mb-2">
-                            No games available
-                        </h3>
-
-                        <p className="text-muted text-sm">
-                            Check back later for new games.
-                        </p>
-
-                    </div>
+                    <EmptyState
+                        title="No games available"
+                        message="Check back later for new games."
+                    />
                 )}
 
                 {!loading && !error && featuredGames.length > 0 && (

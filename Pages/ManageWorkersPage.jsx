@@ -4,6 +4,9 @@ import { useState } from "react";
 import Button from "@mui/material/Button";
 import { useAxios } from "../Services/GameStore";
 import EditWorkerForm from "../Components/EditWorkerForm";
+import EmptyState from "../Components/EmptyState";
+import ErrorMessage from "../Components/ErrorMessage";
+import LoadingSpinner from "../Components/LoadingSpinner";
 
 export default function ManageWorkersPage() {
 
@@ -215,50 +218,27 @@ export default function ManageWorkersPage() {
             )}
 
             {loading && (
-                <div className="bg-surface border border-border
-                    rounded-xl p-10 mt-8 text-center">
-
-                    <h2 className="text-primary font-semibold mb-2">
-                        Loading workers...
-                    </h2>
-
-                    <p className="text-muted text-sm">
-                        Please wait while we load your staff members.
-                    </p>
-
-                </div>
+                <LoadingSpinner
+                    message="Loading workers..."
+                    compact={true}
+                />
             )}
 
             {error && (
-                <div className="bg-red-500/10 border border-red-500/30
-                    rounded-xl p-10 mt-8 text-center">
-
-                    <h2 className="text-red-400 font-semibold mb-2">
-                        Failed to load workers
-                    </h2>
-
-                    <p className="text-red-400 text-sm">
-                        {error}
-                    </p>
-
-                </div>
+                <ErrorMessage
+                    title="Failed to load workers"
+                    message={error}
+                    compact={true}
+                />
             )}
 
             {!loading && !error && (
-
                 workers.length === 0 ? (
-
-                    <div className="bg-surface border border-border
-                                     rounded-xl p-10 mt-8 text-center">
-
-                        <h3 className="font-semibold mb-2">
-                            No workers found
-                        </h3>
-
-                        <p className="text-muted text-sm">
-                            Add your first worker to get started.
-                        </p>
-
+                    <div className="mt-8">
+                        <EmptyState
+                            title="No workers found"
+                            message="Add your first worker to get started."
+                        />
                     </div>
                 ) : (
                     <div className="overflow-x-auto bg-surface

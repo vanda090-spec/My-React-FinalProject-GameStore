@@ -1,15 +1,22 @@
-export default function ErrorMessage({ message }) {
-    return (
-        <div className="flex flex-col items-center justify-center
-            min-h-[50vh] gap-4 px-4">
+export default function ErrorMessage({
+    message,
+    title = "Something went wrong",
+    compact = false
+}) {
 
-            <div className="bg-danger/10 border border-danger/30
-                rounded-xl p-6 text-center max-w-md w-full">
+    return (
+
+        <div className={`flex flex-col items-center justify-center
+                gap-4 ${compact ? "py-4" : "min-h-[50vh] px-4"}`}>
+
+            <div className={`bg-danger/10 border border-danger/30
+                 rounded-xl text-center w-full
+                    ${compact ? "p-10" : "p-6 max-w-md"}`}>
 
                 <h2 className="text-danger text-xl font-bold mb-2">
-                    Something went wrong
+                    {title}
                 </h2>
-
+                
                 <p className="text-muted text-sm">
                     {message}
                 </p>
