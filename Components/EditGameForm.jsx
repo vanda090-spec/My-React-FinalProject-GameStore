@@ -47,15 +47,150 @@ export default function EditGameForm({ selectedGame, onGameUpdated, onCancel }) 
     }
 
     return (
-        <>
+
+        <div className="bg-[#151820] border border-violet-500/30 rounded-xl p-6 mb-8">
+
+            <div className="flex justify-between items-center mb-1">
+                <h2 className="text-xl font-bold text-white">
+                    Edit Game
+                </h2>
+
+                <span className="text-sm font-medium text-violet-400">
+                    #{game.GameID}
+                </span>
+            </div>
+
+            <p className="text-sm text-gray-400 mb-6">
+                Update the selected game details.
+            </p>
+
             <form onSubmit={handleUpdate}>
-                {error}
-                <h1>Game:<input type="text" name="GameName" value={game.GameName} placeholder="enter name" onChange={handleChange}></input></h1>
-                <h1>Price:<input type="number" name="GamePrice" value={game.GamePrice} step="0.01" placeholder="enter price" onChange={handleChange}></input></h1>
-                <h1>Category:<input type="text" name="GameCategory" value={game.GameCategory} placeholder="enter category" onChange={handleChange}></input></h1>
-                <Button type="submit" disabled={loading}> {loading ? "Updating game..." : "Update"}</Button>
-                <Button onClick={onCancel} type="button" disabled={loading}>Cancel </Button>
+
+                {error && (
+                    <div
+                        role="alert"
+                        className="bg-red-500/10 border border-red-500/30 text-red-400 rounded-lg p-3 mb-4 text-sm"
+                    >
+                        {error}
+                    </div>
+                )}
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+
+                    <div className="flex flex-col gap-2">
+                        <label
+                            htmlFor="editGameName"
+                            className="text-sm font-medium text-gray-300"
+                        >
+                            Game Name:
+                        </label>
+
+                        <input
+                            id="editGameName"
+                            type="text"
+                            name="GameName"
+                            value={game.GameName}
+                            placeholder="Enter name"
+                            onChange={handleChange}
+                            className="w-full bg-[#0d0e15] border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-gray-500 outline-none focus:border-violet-500 transition-colors"
+                        />
+                    </div>
+
+                    <div className="flex flex-col gap-2">
+                        <label
+                            htmlFor="editGamePrice"
+                            className="text-sm font-medium text-gray-300"
+                        >
+                            Game Price:
+                        </label>
+
+                        <input
+                            id="editGameName"
+                            type="number"
+                            name="GamePrice"
+                            value={game.GamePrice}
+                            placeholder="Enter price"
+                            onChange={handleChange}
+                            className="w-full bg-[#0d0e15] border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-gray-500 outline-none focus:border-violet-500 transition-colors"
+                        />
+                    </div>
+
+                    <div className="flex flex-col gap-2">
+                        <label
+                            htmlFor="editGameCategory"
+                            className="text-sm font-medium text-gray-300"
+                        >
+                            Game Category:
+                        </label>
+
+                        <input
+                            id="editGameCategory"
+                            type="text"
+                            name="GameCategory"
+                            value={game.GameCategory}
+                            placeholder="Enter category"
+                            onChange={handleChange}
+                            className="w-full bg-[#0d0e15] border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-gray-500 outline-none focus:border-violet-500 transition-colors"
+                        />
+                    </div>
+
+                </div>
+
+                <div className="flex justify-end gap-3">
+
+                    <Button
+                        type="submit"
+                        variant="contained"
+                        disabled={loading}
+                        sx={{
+                            backgroundColor: "#8b5cf6",
+                            color: "white",
+                            textTransform: "none",
+                            borderRadius: "8px",
+                            padding: "10px 24px",
+                            fontWeight: 600,
+                            "&:hover": {
+                                backgroundColor: "#7c3aed"
+                            },
+                            "&.Mui-disabled": {
+                                backgroundColor: "#8b5cf6",
+                                color: "white",
+                                opacity: 0.5
+                            }
+                        }}
+                    >
+                        {loading ? "Updating game..." : "Save Changes"}
+                    </Button>
+
+                    <Button
+                        onClick={onCancel}
+                        type="button"
+                        variant="outlined"
+                        disabled={loading}
+                        sx={{
+                            color: "#d1d5db",
+                            borderColor: "#6b7280",
+                            textTransform: "none",
+                            borderRadius: "8px",
+                            padding: "10px 24px",
+                            fontWeight: 600,
+                            "&:hover": {
+                                borderColor: "#9ca3af",
+                                backgroundColor: "rgba(255,255,255,0.05)"
+                            },
+                            "&.Mui-disabled": {
+                                color: "#d1d5db",
+                                borderColor: "#6b7280",
+                                opacity: 0.4
+                            }
+                        }}
+                    >
+                        Cancel
+                    </Button>
+                </div>
+
             </form>
-        </>
+
+        </div>
     )
 }

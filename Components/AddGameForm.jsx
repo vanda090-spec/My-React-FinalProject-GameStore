@@ -54,16 +54,120 @@ export default function AddGameForm({ onGameAdded }) {
     }
 
     return (
-        <>
-            <div>
+      
+            <div className="bg-[#151820] border border-white/10 rounded-xl p-6 mb-8">
+
+                <h2 className="text-xl font-bold text-white mb-1">
+                    Add New Game
+                </h2>
+
+                <p className="text-sm text-gray-400 mb-6">
+                    Add a new game to your catalog.
+                </p>
+
                 <form onSubmit={handleAdd}>
-                    {error}
-                    <h1>Game Name:<input type="text" value={game.GameName} name="GameName" placeholder="enter name" onChange={handleChange}></input></h1>
-                    <h1>Game Price:<input type="number" value={game.GamePrice} name="GamePrice" placeholder="enter price" onChange={handleChange}></input></h1>
-                    <h1>GameCategory:<input type="text" value={game.GameCategory} name="GameCategory" onChange={handleChange}></input></h1>
-                    <Button type="submit" disabled={loading}>{loading ? "Adding game..." : "Enter"}</Button>
+
+                    {error && (
+                        <div
+                            role="alert"
+                            className="bg-red-500/10 border border-red-500/30
+                   text-red-400 rounded-lg p-3 mb-4 text-sm"
+                        >
+                            {error}
+                        </div>
+                    )}
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+
+
+                        <div className="flex flex-col gap-2">
+                            <label
+                                htmlFor="GameName"
+                                className="text-sm font-medium text-gray-300"
+                            >
+                                Game Name:
+                            </label>
+
+                            <input
+                                id="GameName"
+                                type="text"
+                                value={game.GameName}
+                                name="GameName"
+                                placeholder="Enter name"
+                                onChange={handleChange}
+                                className="w-full bg-[#0d0e15] border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-gray-500 outline-none focus:border-violet-500 transition-colors"
+                            />
+                        </div>
+
+                        <div className="flex flex-col gap-2">
+                            <label
+                                htmlFor="GamePrice"
+                                className="text-sm font-medium text-gray-300"
+                            >
+                                Game Price:
+                            </label>
+
+                            <input
+                                id="GamePrice"
+                                type="number"
+                                value={game.GamePrice}
+                                name="GamePrice"
+                                placeholder="Enter price"
+                                onChange={handleChange}
+                                className="w-full bg-[#0d0e15] border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-gray-500 outline-none focus:border-violet-500 transition-colors"
+                            />
+                        </div>
+
+                        <div className="flex flex-col gap-2">
+                            <label
+                                htmlFor="GameCategory"
+                                className="text-sm font-medium text-gray-300"
+                            >
+                                Game Category:
+                            </label>
+
+                            <input
+                                id="GameCategory"
+                                type="text"
+                                value={game.GameCategory}
+                                name="GameCategory"
+                                placeholder="Enter category"
+                                onChange={handleChange}
+                                className="w-full bg-[#0d0e15] border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-gray-500 outline-none focus:border-violet-500 transition-colors"
+                            />
+                        </div>
+
+                    </div>
+
+                    <div className="flex justify-end">
+                        <Button
+                            type="submit"
+                            variant="contained"
+                            disabled={loading}
+                            sx={{
+                                backgroundColor: "#8b5cf6",
+                                color: "white",
+                                textTransform: "none",
+                                borderRadius: "8px",
+                                padding: "10px 24px",
+                                fontWeight: 600,
+                                "&:hover": {
+                                    backgroundColor: "#7c3aed"
+                                },
+                                "&.Mui-disabled": {
+                                    backgroundColor: "#8b5cf6",
+                                    color: "white",
+                                    opacity: 0.5
+                                }
+                            }}
+                        >
+                            {loading ? "Adding game..." : "Add Game"}
+                        </Button>
+                    </div>
+
                 </form>
+
             </div>
-        </>
+
     )
 }
