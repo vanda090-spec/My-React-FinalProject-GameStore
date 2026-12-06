@@ -30,7 +30,13 @@ export default function RegisterForm() {
     const handleRegister = (e) => {
         e.preventDefault()
         setError("")
-        if (user.userName.trim() === "" || user.userPassword === "" || user.userEmail === "" || user.userPhone === "" || user.userCountry === "") {
+        if (
+            user.userName.trim() === "" ||
+            user.userPassword.trim() === "" ||
+            user.userEmail.trim() === "" ||
+            user.userPhone.trim() === "" ||
+            user.userCountry.trim() === ""
+        ) {
             setError("All fields are required")
             return
         }
@@ -76,6 +82,7 @@ export default function RegisterForm() {
                             value={user.userName}
                             onChange={handleChange}
                             placeholder="Enter your username"
+                            autoComplete="username"
                             className="w-full bg-background border border-border rounded-lg px-4 py-3 outline-none focus:border-primary transition-colors" />
                     </div>
 
@@ -92,6 +99,7 @@ export default function RegisterForm() {
                             value={user.userPassword}
                             onChange={handleChange}
                             placeholder="Enter your password"
+                            autoComplete="new-password"
                             className="w-full bg-background border border-border rounded-lg px-4 py-3 outline-none focus:border-primary transition-colors" />
                     </div>
 
@@ -108,6 +116,7 @@ export default function RegisterForm() {
                             value={user.userEmail}
                             onChange={handleChange}
                             placeholder="Enter your email"
+                            autoComplete="email"
                             className="w-full bg-background border border-border rounded-lg px-4 py-3 outline-none focus:border-primary transition-colors" />
                     </div>
 
@@ -124,9 +133,10 @@ export default function RegisterForm() {
                             value={user.userPhone}
                             onChange={handleChange}
                             placeholder="Enter your phone number"
+                            autoComplete="tel"
                             className="w-full bg-background border border-border rounded-lg px-4 py-3 outline-none focus:border-primary transition-colors" />
                     </div>
-                    
+
                     <div>
                         <label htmlFor="userCountry"
                             className="block text-sm font-medium mb-2">
@@ -140,6 +150,7 @@ export default function RegisterForm() {
                             value={user.userCountry}
                             onChange={handleChange}
                             placeholder="Enter your country"
+                            autoComplete="country-name"
                             className="w-full bg-background border border-border rounded-lg px-4 py-3 outline-none focus:border-primary transition-colors" />
                     </div>
 

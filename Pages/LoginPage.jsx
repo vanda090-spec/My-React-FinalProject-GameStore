@@ -1,5 +1,5 @@
 import LoginForm from "../Components/LoginForm";
-import { useLocation,Link } from "react-router-dom";
+import { useLocation, Link } from "react-router-dom";
 
 
 export default function LoginPage() {
@@ -28,7 +28,13 @@ export default function LoginPage() {
 
                 </div>
 
-                {location.state?.message}
+                {location.state?.message && (
+                    <div className="bg-green-500/10 border border-green-500/30
+                        text-green-400 text-sm rounded-lg p-3 mb-5"
+                        role="status">
+                        {location.state.message}
+                    </div>
+                )}
 
                 <LoginForm />
                 <p className="text-center text-muted text-sm mt-6">
