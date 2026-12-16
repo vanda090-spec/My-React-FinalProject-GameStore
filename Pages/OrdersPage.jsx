@@ -3,10 +3,19 @@ import { getGameImage } from "../utils/getGameImage";
 import LoadingSpinner from "../Components/LoadingSpinner";
 import { Link } from "react-router-dom";
 import ErrorMessage from "../Components/ErrorMessage";
+import { useState, useMemo } from "react";
 
 export default function OrdersPage() {
 
     const { orders, loading, error } = useOrders()
+    const [search, setSearch] = useState("")
+    const filteredOrders = useMemo(() => {
+        return orders.filter((o) =>
+            (o.Game?.GameName ?? "Unknown game")
+                .toLowerCase()
+                .includes(search.trim().toLowerCase())
+        )
+    }, [orders, search])
 
     if (loading) {
         return <LoadingSpinner message="Loading your orders..." />
@@ -47,7 +56,7 @@ export default function OrdersPage() {
         )
     }
 
-    const allOrders = orders.map((o) => (
+    const allOrders = filteredOrders.map((o) => (
         <div key={o.OrderID}
             className="bg-surface border border-border
             rounded-xl p-4 md:p-6 mb-4
@@ -111,7 +120,59 @@ export default function OrdersPage() {
 
             </div>
 
-            {allOrders}
+            <div className="bg-surface border border-border
+    rounded-xl p-4 md:p-6 mb-6">
+
+                <label
+                    htmlFor="orderSearch"
+                    className="block text-sm font-medium mb-2"
+                >
+                    Search Orders
+                </label>
+
+                <input
+                    id="orderSearch"
+                    type="search"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Search by game name..."
+                    className="w-full bg-background border border-border
+                     rounded-lg px-4 py-3 text-white
+                     focus:outline-none focus:border-primary
+                      transition-colors"
+                />
+
+                <p className="text-muted text-sm mt-3">
+                    Showing {filteredOrders.length} of {orders.length} orders
+                </p>
+
+            </div>
+
+            {filteredOrders.length === 0 ? (
+                <div className="bg-surface border border-border
+                     rounded-xl p-12 text-center">
+
+                    <h2 className="text-2xl font-bold">
+                        No matching orders
+                    </h2>
+
+                    <p className="text-muted mt-3">
+                        Try searching for another game.
+                    </p>
+
+                    <button
+                        onClick={() => setSearch("")}
+                        className="bg-primary text-white rounded-lg
+                        px-6 py-3 mt-6 font-medium
+                         hover:bg-primary/80 transition-colors"
+                    >
+                        Clear Search
+                    </button>
+
+                </div>
+            ) : (
+                allOrders
+            )}
 
         </main>
     )
