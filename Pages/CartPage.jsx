@@ -285,7 +285,13 @@ export default function CartPage() {
                         {loading ? "Processing..." : "Checkout"}
                     </Button>
                 </div>
-
+                <Link
+                    to="/games"
+                    className="block text-center text-primary mt-4
+                    text-sm font-medium hover:text-secondary transition-colors"
+                >
+                    Continue Shopping
+                </Link>
             </div>
 
         </main>

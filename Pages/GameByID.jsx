@@ -158,6 +158,16 @@ export default function GamesById() {
                             >
                                 Remove from Cart
                             </Button>
+                            {quantity > 0 && (
+                                <Link
+                                    to="/cart"
+                                    className="block text-center border border-primary
+                                     text-primary rounded-lg py-3 mt-3 font-medium
+                                     hover:bg-primary hover:text-white transition-colors"
+                                >
+                                    Go to Cart
+                                </Link>
+                            )}
                         </>
                     )}
                     {token && (role === "admin" || role === "employee") && (
