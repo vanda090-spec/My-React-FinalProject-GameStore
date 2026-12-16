@@ -46,6 +46,8 @@ export default function Navbar() {
                         <>
                             <NavLink to="/manage-games" className={navStyle}>Manage Games</NavLink>
                             <NavLink to="/manage-workers" className={navStyle}>Manage Workers</NavLink>
+                            <NavLink to="/view-customers" className={navStyle}>View Customers </NavLink>
+
                         </>
                     )
                 }
@@ -59,10 +61,12 @@ export default function Navbar() {
                 {!isAuthenticated && (
                     <>
                         <NavLink to="/register" className={navStyle}>Register</NavLink>
+
                         <NavLink to="/login" className="bg-primary text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-primary/80 transition-colors duration-200"
                         >
                             Login
                         </NavLink>
+
                         <NavLink
                             to="/staff-login"
                             className="border border-border text-muted px-4 py-2

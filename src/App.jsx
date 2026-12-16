@@ -16,6 +16,7 @@ import ManageOrdersPage from '../Pages/ManageOrdersPage.jsx';
 import ManageGamesPage from '../Pages/ManageGamesPage.jsx';
 import ManageWorkersPage from '../Pages/ManageWorkersPage.jsx';
 import Footer from "../Components/Footer.jsx"
+import ViewCustomersPage from '../Pages/ViewCustomersPage.jsx';
 
 
 
@@ -24,17 +25,17 @@ function App() {
 
   return (
     <>
-    
+
       <Navbar></Navbar>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/games" element={< GamesPage />} />
         <Route path="/games/:id" element={<GamesById />} />
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/staff-login" element={<StaffLoginPage/>}/>
+        <Route path="/staff-login" element={<StaffLoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="*" element={<NotFoundPage />} />
-        <Route path="/access-denied" element={<AccessDeniedPage/>}/>
+        <Route path="/access-denied" element={<AccessDeniedPage />} />
         <Route path="/orders" element={<ProtectedRoute allowedRoles={["customer"]}>
           <OrdersPage />
         </ProtectedRoute>} />
@@ -46,17 +47,22 @@ function App() {
         <Route path="/cart" element={<ProtectedRoute allowedRoles={["customer"]}>
           <CartPage />
         </ProtectedRoute>} />
-        <Route path="/manage-orders" element={<ProtectedRoute allowedRoles={["admin","employee"]}>
-          <ManageOrdersPage/>
+        <Route path="/manage-orders" element={<ProtectedRoute allowedRoles={["admin", "employee"]}>
+          <ManageOrdersPage />
         </ProtectedRoute>} />
         <Route path="/manage-games" element={<ProtectedRoute allowedRoles={["admin"]}>
-          <ManageGamesPage/>
+          <ManageGamesPage />
         </ProtectedRoute>} />
         <Route path="/manage-workers" element={<ProtectedRoute allowedRoles={["admin"]}>
-          <ManageWorkersPage/>
+          <ManageWorkersPage />
         </ProtectedRoute>} />
+        <Route path="/view-customers" element={
+          <ProtectedRoute allowedRoles={["admin"]}>
+            <ViewCustomersPage />
+          </ProtectedRoute>
+        } />
       </Routes>
-       <Footer/>
+      <Footer />
     </>
   )
 }

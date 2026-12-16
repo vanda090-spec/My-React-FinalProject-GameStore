@@ -109,15 +109,15 @@ export default function ManageOrdersPage() {
         </tr>
     ))
 
-    return (
-        <main className="max-w-7xl mx-auto px-4 md:px-8 py-8">
+        return (
+            <main className="max-w-7xl mx-auto px-4 md:px-8 py-8">
 
-            <div className="mb-8">
+                <div className="mb-8">
 
-                <p className="text-secondary text-sm font-semibold
-                tracking-widest uppercase mb-3">
-                    Staff Portal
-                </p>
+                    <p className="text-secondary text-sm font-semibold
+                    tracking-widest uppercase mb-3">
+                        Staff Portal
+                    </p>
 
                 <h1 className="text-3xl md:text-5xl font-bold">
                     Manage <span className="text-primary">Orders</span>
