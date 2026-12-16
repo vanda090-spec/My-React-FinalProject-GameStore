@@ -1,5 +1,5 @@
 import { useGames } from "../Hooks/useGames";
-import { useState } from "react";
+import { useState, Fragment } from "react";
 import AddGameForm from "../Components/AddGameForm";
 import EditGameForm from "../Components/EditGameForm";
 import Button from "@mui/material/Button";
@@ -38,65 +38,98 @@ export default function ManageGamesPage() {
 
     }
 
-
     const allGames = games.map((g) => (
-        <tr key={g.GameID}
-            className="border-b border-border last:border-b-0
-             hover:bg-background/40 transition-colors">
+        <Fragment key={g.GameID}>
+            <tr className="border-b border-border last:border-b-0
+            hover:bg-background/40 transition-colors">
 
-            <td className="px-6 py-4 font-semibold">
-                #{g.GameID ?? "Unknown ID"}
-            </td>
+                <td className="px-6 py-4 font-semibold">
+                    #{g.GameID ?? "Unknown ID"}
+                </td>
 
-            <td className="px-6 py-4 font-medium">
-                {g.GameName ?? "Unknown"}
-            </td>
+                <td className="px-6 py-4 font-medium">
+                    {g.GameName ?? "Unknown"}
+                </td>
 
-            <td className="px-6 py-4 text-primary font-semibold">
-                {g.GamePrice != null
-                    ? `$${Number(g.GamePrice).toFixed(2)}`
-                    : "Unavailable"}
-            </td>
+                <td className="px-6 py-4 text-primary font-semibold">
+                    {g.GamePrice != null
+                        ? `$${Number(g.GamePrice).toFixed(2)}`
+                        : "Unavailable"}
+                </td>
 
-            <td className="px-6 py-4">
-                <span className="bg-secondary/10 text-secondary
+                <td className="px-6 py-4">
+                    <span className="bg-secondary/10 text-secondary
                          text-xs font-medium px-3 py-1 rounded-full">
-                    {g.GameCategory}
-                </span>
-            </td>
+                        {g.GameCategory}
+                    </span>
+                </td>
 
-            <td className="px-6 py-4">
-                <div className="flex items-center gap-2">
+                <td className="px-6 py-4">
+                    <span className={`text-xs font-medium px-3 py-1 rounded-full whitespace-nowrap
+                      ${g.GameStock == null
+                            ? "bg-gray-500/10 text-gray-400"
+                            : g.GameStock === 0
+                                ? "bg-red-500/10 text-red-400"
+                                : g.GameStock <= 10
+                                    ? "bg-orange-500/10 text-orange-400"
+                                    : "bg-green-500/10 text-green-400"
+                        }`}>
+                        {g.GameStock == null
+                            ? "Unavailable"
+                            : g.GameStock === 0
+                                ? "Out of Stock"
+                                : `${g.GameStock} in stock`
+                        }
+                    </span>
+                </td>
 
-                    <Button
-                        variant="outlined"
-                        onClick={() => setSelectedGame(g)}
-                        disabled={deleteLoading}
-                        sx={{
-                            color: "var(--color-primary)",
-                            borderColor: "var(--color-primary)",
-                            borderRadius: "8px",
-                            textTransform: "none"
-                        }}>
-                        Edit
-                    </Button>
+                <td className="px-6 py-4">
+                    <div className="flex items-center gap-2">
 
-                    <Button
-                        variant="outlined"
-                        onClick={() => setGameToDelete(g)}
-                        disabled={deleteLoading}
-                        sx={{
-                            color: "var(--color-danger)",
-                            borderColor: "var(--color-danger)",
-                            borderRadius: "8px",
-                            textTransform: "none"
-                        }}>
-                        Delete
-                    </Button>
+                        <Button
+                            variant="outlined"
+                            onClick={() => setSelectedGame(
+                                selectedGame?.GameID === g.GameID ? null : g
+                            )}
+                            disabled={deleteLoading}
+                            sx={{
+                                color: "var(--color-primary)",
+                                borderColor: "var(--color-primary)",
+                                borderRadius: "8px",
+                                textTransform: "none"
+                            }}>
+                            {selectedGame?.GameID === g.GameID ? "Close" : "Edit"}
+                        </Button>
 
-                </div>
-            </td>
-        </tr>
+                        <Button
+                            variant="outlined"
+                            onClick={() => setGameToDelete(g)}
+                            disabled={deleteLoading}
+                            sx={{
+                                color: "var(--color-danger)",
+                                borderColor: "var(--color-danger)",
+                                borderRadius: "8px",
+                                textTransform: "none"
+                            }}>
+                            Delete
+                        </Button>
+
+                    </div>
+                </td>
+            </tr>
+            {selectedGame?.GameID === g.GameID && (
+                <tr>
+                    <td colSpan={6} className="px-6 py-4">
+                        <EditGameForm
+                            key={g.GameID}
+                            selectedGame={selectedGame}
+                            onGameUpdated={refreshGames}
+                            onCancel={() => setSelectedGame(null)}
+                        />
+                    </td>
+                </tr>
+            )}
+        </Fragment>
     ))
 
     return (
@@ -136,14 +169,7 @@ export default function ManageGamesPage() {
             )}
 
             <AddGameForm onGameAdded={refreshGames} />
-            {selectedGame !== null && (
-                <EditGameForm
-                    key={selectedGame.GameID}
-                    selectedGame={selectedGame}
-                    onGameUpdated={refreshGames}
-                    onCancel={() => setSelectedGame(null)}
-                />
-            )}
+
 
             {gameToDelete !== null && (
 
@@ -274,13 +300,14 @@ export default function ManageGamesPage() {
                     <div className="overflow-x-auto bg-surface
                         border border-border rounded-xl mt-8">
 
-                        <table className="w-full text-left text-sm min-w-[700px]">
+                        <table className="w-full text-left text-sm min-w-[850px]">
                             <thead className="bg-background text-muted">
                                 <tr className="border-b border-border">
                                     <th className="px-6 py-4 font-medium">Game ID</th>
                                     <th className="px-6 py-4 font-medium">Game Name</th>
                                     <th className="px-6 py-4 font-medium">Price</th>
                                     <th className="px-6 py-4 font-medium">Category</th>
+                                    <th className="px-6 py-4 font-medium">Stock</th>
                                     <th className="px-6 py-4 font-medium">Actions</th>
                                 </tr>
                             </thead>

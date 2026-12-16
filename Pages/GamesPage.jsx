@@ -14,7 +14,7 @@ export default function GamesPage() {
     const [search, setSearch] = useState("")
     const [category, setCategory] = useState("")
     const [currentPage, setCurrentPage] = useState(1)
-    const gamesPerPage = 3
+    const gamesPerPage = 9
 
     const categories = useMemo(() => {
         return [...new Set(games.map((g) => g.GameCategory))]

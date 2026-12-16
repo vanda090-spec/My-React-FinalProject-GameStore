@@ -14,23 +14,42 @@ export const CartContextProvider = ({ children }) => {
     }, [token])
 
 
-
     const addToCart = (game) => {
 
-        if (!token || role != "customer") {
+        if (!token || role !== "customer") {
+            return
+        }
+
+        const stock = game.GameStock
+
+        if (!Number.isInteger(stock) || stock <= 0) {
             return
         }
 
         setCart((prevCart) => {
 
-            const existingGame = prevCart.some((g) => g.GameID === game.GameID)
+            const existingGame = prevCart.find(
+                (g) => g.GameID === game.GameID
+            )
+
             if (!existingGame) {
                 const newGame = { ...game, quantity: 1 }
                 return [...prevCart, newGame]
             }
-            else {
-                return prevCart.map((g) => g.GameID === game.GameID ? { ...g, quantity: g.quantity + 1 } : g)
+
+            if (existingGame.quantity >= stock) {
+                return prevCart
             }
+
+            return prevCart.map((g) =>
+                g.GameID === game.GameID
+                    ? {
+                        ...g,
+                        GameStock: stock,
+                        quantity: g.quantity + 1
+                    }
+                    : g
+            )
         })
     }
 
@@ -53,14 +72,54 @@ export const CartContextProvider = ({ children }) => {
         }
 
         if (Number.isInteger(quantity) && quantity > 0) {
+
             setCart((prevCart) => {
-                return prevCart.map((g) => g.GameID === gameID ? { ...g, quantity: quantity } : g)
+
+                return prevCart.map((g) => {
+
+                    if (g.GameID !== gameID) {
+                        return g
+                    }
+
+                    if (quantity <= g.quantity) {
+                        return { ...g, quantity: quantity }
+                    }
+
+                    const stock = g.GameStock
+
+                    if (!Number.isInteger(stock) || quantity > stock) {
+                        return g
+                    }
+
+                    return { ...g, quantity: quantity }
+                })
             })
         }
         else if (quantity === 0) {
             removeFromCart(gameID)
         }
+    }
 
+    const refreshCartStock = (games) => {
+
+        if (!token || role !== "customer") {
+            return
+        }
+
+        setCart((prevCart) => {
+
+            return prevCart.map((g) => {
+
+                const updatedGame = games.find(
+                    (game) => game.GameID === g.GameID
+                )
+
+                return {
+                    ...g,
+                    GameStock: updatedGame?.GameStock ?? null
+                }
+            })
+        })
     }
 
     const getTotalPrice = () => {
@@ -72,7 +131,7 @@ export const CartContextProvider = ({ children }) => {
         setCart([])
     }
     return (
-        <CartContext.Provider value={{ cart, addToCart, removeFromCart, updateQuantity, getTotalPrice, clearCart }}>
+        <CartContext.Provider value={{ cart, addToCart, removeFromCart, updateQuantity, getTotalPrice, clearCart,refreshCartStock}}>
             {children}
         </CartContext.Provider>
     )

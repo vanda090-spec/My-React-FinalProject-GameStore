@@ -6,16 +6,28 @@ import { getGameImage } from "../utils/getGameImage";
 import { Link } from "react-router-dom";
 
 export default function CartPage() {
-    const { cart, removeFromCart, updateQuantity, getTotalPrice, clearCart } = useCart()
+    const { cart, removeFromCart, updateQuantity, getTotalPrice, clearCart, refreshCartStock } = useCart()
     const api = useAxios()
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState("")
     const [success, setSuccess] = useState("")
 
+
+    const hasInvalidStock = cart.some((g) =>
+        !Number.isInteger(g.GameStock) ||
+        g.quantity > g.GameStock
+    )
+
     const handleCheckout = () => {
+
+        if (loading || cart.length === 0 || hasInvalidStock) {
+            return
+        }
+
         setLoading(true)
         setError("")
         setSuccess("")
+
         const items = cart.map((g) => ({
             GameID: g.GameID,
             OrderCount: g.quantity
@@ -27,11 +39,29 @@ export default function CartPage() {
                 clearCart()
             })
             .catch((error) => {
-                setError(error.response?.data?.message || error.message)
+
+                const message =
+                    error.response?.data?.message ||
+                    error.message
+
+                setError(message)
+
+                if (error.response?.status === 409 ||
+                    error.response?.status === 404) {
+
+                    return api.get('/main/games')
+                        .then((response) => {
+                            refreshCartStock(response.data.games)
+                        })
+                        .catch(() => {
+                            setError(
+                                `${message}. Unable to refresh stock. Please try again.`
+                            )
+                        })
+                }
             })
             .finally(() => setLoading(false))
     }
-
 
     if (cart.length === 0) {
         return (
@@ -115,9 +145,16 @@ export default function CartPage() {
             )}
 
             {cart.map((g) => {
+
+                const stock = g.GameStock
+                const isStockUnavailable = !Number.isInteger(stock) || stock < 0
+                const isOutOfStock = stock === 0
+                const isStockLimitReached = g.quantity >= stock
+                const isOverStock = g.quantity > stock
+
                 return <div key={g.GameID}
                     className="bg-surface border border-border
-                     rounded-xl p-4 md:p-6 mb-4
+                    rounded-xl p-4 md:p-6 mb-4
                     flex flex-col sm:flex-row gap-6">
 
 
@@ -165,7 +202,7 @@ export default function CartPage() {
                             </span>
 
                             <Button
-                                disabled={loading}
+                                disabled={loading || isStockUnavailable || isStockLimitReached}
                                 variant="outlined"
                                 sx={quantityButtonStyle}
                                 onClick={() => updateQuantity(g.GameID, g.quantity + 1)}
@@ -174,6 +211,29 @@ export default function CartPage() {
                             </Button>
 
                         </div>
+
+                        <p className={`text-sm font-medium mt-3
+                            ${isStockUnavailable
+                                ? "text-gray-400"
+                                : isOutOfStock || isOverStock
+                                    ? "text-red-400"
+                                    : isStockLimitReached || stock <= 10
+                                        ? "text-orange-400"
+                                        : "text-green-400"
+                            }`}>
+                            {isStockUnavailable
+                                ? "Stock unavailable"
+                                : isOutOfStock
+                                    ? "Out of Stock"
+                                    : isOverStock
+                                        ? `Quantity exceeds available stock (${stock})`
+                                        : isStockLimitReached
+                                            ? "Stock limit reached"
+                                            : stock <= 10
+                                                ? `Only ${stock} left`
+                                                : "In Stock"
+                            }
+                        </p>
 
                         <div className="mt-3">
                             <Button
@@ -232,6 +292,17 @@ export default function CartPage() {
                     </span>
                 </div>
 
+                {hasInvalidStock && (
+                    <div
+                        role="alert"
+                        className="bg-danger/10 border border-danger/30
+                         text-danger rounded-lg p-4 mt-4 text-sm"
+                    >
+                        Some games exceed available stock or have unavailable
+                        stock information. Please adjust your cart before checkout.
+                    </div>
+                )}
+
                 <div className="flex flex-col sm:flex-row gap-3 mt-6">
                     <Button
                         disabled={loading}
@@ -259,7 +330,7 @@ export default function CartPage() {
                     </Button>
 
                     <Button
-                        disabled={loading}
+                        disabled={loading || hasInvalidStock}
                         onClick={handleCheckout}
                         variant="contained"
                         sx={{

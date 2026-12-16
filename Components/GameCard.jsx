@@ -29,6 +29,25 @@ export default function GameCard({ game }) {
                 <p className="text-lg font-semibold mt-3">
                     ${Number(game.GamePrice).toFixed(2)}
                 </p>
+                
+                <p className={`text-sm font-medium mt-2
+                         ${game.GameStock == null
+                        ? "text-gray-400"
+                        : game.GameStock === 0
+                            ? "text-red-400"
+                            : game.GameStock <= 10
+                                ? "text-orange-400"
+                                : "text-green-400"
+                    }`}>
+                    {game.GameStock == null
+                        ? "Stock unavailable"
+                        : game.GameStock === 0
+                            ? "Out of Stock"
+                            : game.GameStock <= 10
+                                ? `Only ${game.GameStock} left`
+                                : "In Stock"
+                    }
+                </p>
 
                 <Link
                     to={`/games/${game.GameID}`}

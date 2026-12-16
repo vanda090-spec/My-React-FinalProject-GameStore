@@ -32,6 +32,9 @@ export default function GamesById() {
         )
     }
     const quantity = cart.find((c) => c.GameID === game.GameID)?.quantity ?? 0
+    const stock = game.GameStock ?? 0
+    const isOutOfStock = stock === 0
+    const isStockLimitReached = quantity >= stock
     return (
 
         <main className="max-w-7xl mx-auto px-4 md:px-8 py-8">
@@ -67,6 +70,24 @@ export default function GamesById() {
                     <p className="text-primary text-3xl font-bold mt-6">
                         ${Number(game.GamePrice).toFixed(2)}
                     </p>
+                    <p className={`text-sm font-medium mt-3 mb-6
+                        ${game.GameStock == null
+                            ? "text-gray-400"
+                            : isOutOfStock
+                                ? "text-red-400"
+                                : stock <= 10
+                                    ? "text-orange-400"
+                                    : "text-green-400"
+                        }`}>
+                        {game.GameStock == null
+                            ? "Stock unavailable"
+                            : isOutOfStock
+                                ? "Out of Stock"
+                                : stock <= 10
+                                    ? `Only ${stock} left`
+                                    : "In Stock"
+                        }
+                    </p>
 
                     {token && role === "customer" && (
                         <>
@@ -88,6 +109,7 @@ export default function GamesById() {
 
                             <div className="flex items-stretch gap-3 mb-3">
                                 <Button
+                                    disabled={isStockLimitReached}
                                     onClick={() => addToCart(game)}
                                     variant="contained"
                                     sx={{
@@ -100,10 +122,23 @@ export default function GamesById() {
                                         "&:hover": {
                                             backgroundColor: "var(--color-primary)",
                                             opacity: 0.85
+                                        },
+                                        "&.Mui-disabled": {
+                                            backgroundColor: "var(--color-border)",
+                                            color: "var(--color-muted)",
+                                            opacity: 0.5
                                         }
                                     }}
                                 >
-                                    Add to Cart +
+                                    {game.GameStock == null
+                                        ? "Stock unavailable"
+                                        : isOutOfStock
+                                            ? "Out of Stock"
+                                            : isStockLimitReached
+                                                ? "Stock limit reached"
+                                                : "Add to Cart +"
+                                    }
+                                    
                                 </Button>
 
                                 <Button

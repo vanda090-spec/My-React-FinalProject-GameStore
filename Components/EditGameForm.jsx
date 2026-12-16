@@ -21,16 +21,23 @@ export default function EditGameForm({ selectedGame, onGameUpdated, onCancel }) 
 
         e.preventDefault()
         const price = Number(game.GamePrice)
+        const stock = Number(game.GameStock)
         setError("")
         if (game.GameName.trim() === "" || game.GamePrice === "" || price < 0 || !Number.isFinite(price) || game.GameCategory.trim() === "") {
             setError("Valid fields are required")
+            return
+        }
+        if (game.GameStock == null || game.GameStock === "" ||
+            !Number.isInteger(stock) || stock < 0) {
+            setError("Game stock must be a non-negative integer")
             return
         }
         setLoading(true)
         api.put(`/main/games/${game.GameID}`, {
             GameName: game.GameName,
             GamePrice: price,
-            GameCategory: game.GameCategory
+            GameCategory: game.GameCategory,
+            GameStock: stock
         })
             .then(() => {
                 onGameUpdated()
@@ -48,7 +55,7 @@ export default function EditGameForm({ selectedGame, onGameUpdated, onCancel }) 
 
     return (
 
-        <div className="bg-[#151820] border border-violet-500/30 rounded-xl p-6 mb-8">
+        <div className="bg-[#151820] border border-violet-500/30 rounded-xl p-6">
 
             <div className="flex justify-between items-center mb-1">
                 <h2 className="text-xl font-bold text-white">
@@ -75,7 +82,7 @@ export default function EditGameForm({ selectedGame, onGameUpdated, onCancel }) 
                     </div>
                 )}
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
 
                     <div className="flex flex-col gap-2">
                         <label
@@ -105,8 +112,10 @@ export default function EditGameForm({ selectedGame, onGameUpdated, onCancel }) 
                         </label>
 
                         <input
-                            id="editGameName"
+                            id="editGamePrice"
                             type="number"
+                            min="0"
+                            step="0.01"
                             name="GamePrice"
                             value={game.GamePrice}
                             placeholder="Enter price"
@@ -129,6 +138,27 @@ export default function EditGameForm({ selectedGame, onGameUpdated, onCancel }) 
                             name="GameCategory"
                             value={game.GameCategory}
                             placeholder="Enter category"
+                            onChange={handleChange}
+                            className="w-full bg-[#0d0e15] border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-gray-500 outline-none focus:border-violet-500 transition-colors"
+                        />
+                    </div>
+
+                    <div className="flex flex-col gap-2">
+                        <label
+                            htmlFor="editGameStock"
+                            className="text-sm font-medium text-gray-300"
+                        >
+                            Game Stock:
+                        </label>
+
+                        <input
+                            id="editGameStock"
+                            type="number"
+                            name="GameStock"
+                            min="0"
+                            step="1"
+                            value={game.GameStock ?? ""}
+                            placeholder="Enter stock"
                             onChange={handleChange}
                             className="w-full bg-[#0d0e15] border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-gray-500 outline-none focus:border-violet-500 transition-colors"
                         />
