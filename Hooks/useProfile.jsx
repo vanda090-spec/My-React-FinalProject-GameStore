@@ -7,12 +7,15 @@ export function useProfile() {
     const [user, setUser] = useState(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState("")
+    const [refresh, setRefresh] = useState(0)
 
     useEffect(() => {
+        setLoading(true)
+        setError("")
 
         api.get("/main/users/info/me")
             .then((response) => {
-                setUser(response.data?.user?? null)
+                setUser(response.data?.user ?? null)
             })
             .catch((error) => {
                 if (error.response?.status === 404) {
@@ -25,6 +28,11 @@ export function useProfile() {
             .finally(() => {
                 setLoading(false)
             })
-    }, [api])
-    return { user, loading, error }
+    }, [api, refresh])
+
+    const refreshProfile = () => {
+        setRefresh(prev => prev + 1)
+    }
+
+    return { user, loading, error, refreshProfile }
 }
