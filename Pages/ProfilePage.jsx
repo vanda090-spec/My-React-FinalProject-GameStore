@@ -4,12 +4,14 @@ import ErrorMessage from "../Components/ErrorMessage";
 import { useState } from "react";
 import EditProfileForm from "../Components/EditProfileForm";
 import Button from "@mui/material/Button";
+import ChangePasswordForm from "../Components/ChangePasswordForm";
 
 
 export default function ProfilePage() {
 
     const { user, loading, error, refreshProfile } = useProfile()
     const [isEditing, setIsEditing] = useState(false)
+    const [isChangingPassword, setIsChangingPassword] = useState(false)
     const [success, setSuccess] = useState("")
 
     const handleSuccess = () => {
@@ -20,6 +22,15 @@ export default function ProfilePage() {
 
     const handleCancel = () => {
         setIsEditing(false)
+    }
+
+    const handlePasswordSuccess = () => {
+        setIsChangingPassword(false)
+        setSuccess("Password updated successfully")
+    }
+
+    const handlePasswordCancel = () => {
+        setIsChangingPassword(false)
     }
 
     if (loading) {
@@ -53,7 +64,7 @@ export default function ProfilePage() {
                 </p>
 
             </div>
-            
+
             {success && (
                 <div className="max-w-2xl mb-6 rounded-xl
                     border border-green-500/30
@@ -61,12 +72,16 @@ export default function ProfilePage() {
                     {success}
                 </div>
             )}
-
             {isEditing ? (
                 <EditProfileForm
                     user={user}
                     onSuccess={handleSuccess}
                     onCancel={handleCancel}
+                />
+            ) : isChangingPassword ? (
+                <ChangePasswordForm
+                    onSuccess={handlePasswordSuccess}
+                    onCancel={handlePasswordCancel}
                 />
             ) : (
 
@@ -96,26 +111,48 @@ export default function ProfilePage() {
                         </div>
 
                     </div>
+                    <div className="flex flex-wrap gap-3 mt-4">
+                        <Button
+                            variant="outlined"
+                            onClick={() => {
+                                setSuccess("")
+                                setIsEditing(true)
+                            }}
+                            sx={{
+                                color: "#8b5cf6",
+                                borderColor: "#8b5cf6",
+                                textTransform: "none",
+                                borderRadius: "10px",
+                                "&:hover": {
+                                    borderColor: "#7c3aed",
+                                    backgroundColor: "#8b5cf610"
+                                }
+                            }}
+                        >
+                            Edit Profile
+                        </Button>
 
-                    <Button
-                        variant="outlined"
-                        onClick={() => {
-                            setSuccess("")
-                            setIsEditing(true)
-                        }}
-                        sx={{
-                            color: "#8b5cf6",
-                            borderColor: "#8b5cf6",
-                            textTransform: "none",
-                            borderRadius: "10px",
-                            "&:hover": {
-                                borderColor: "#7c3aed",
-                                backgroundColor: "#8b5cf610"
-                            }
-                        }}
-                    >
-                        Edit Profile
-                    </Button>
+                        <Button
+                            variant="outlined"
+                            onClick={() => {
+                                setSuccess("")
+                                setIsChangingPassword(true)
+                            }}
+                            sx={{
+                                color: "#22d3ee",
+                                borderColor: "#22d3ee",
+                                textTransform: "none",
+                                borderRadius: "10px",
+                                "&:hover": {
+                                    borderColor: "#06b6d4",
+                                    backgroundColor: "#22d3ee10"
+                                }
+                            }}
+                        >
+                            Change Password
+                        </Button>
+
+                    </div>
 
                     <div className="border-t border-border my-6"></div>
 
@@ -144,6 +181,18 @@ export default function ProfilePage() {
                         <div>
                             <p className="text-muted text-sm mb-1">Country</p>
                             <p className="font-medium">{user.userCountry}</p>
+                        </div>
+
+                        <div>
+                            <p className="text-muted text-sm mb-1">
+                                Account Type
+                            </p>
+
+                            <span className="inline-flex items-center
+                     bg-secondary/10 text-secondary
+                     rounded-lg px-3 py-1 text-sm font-medium">
+                                Customer
+                            </span>
                         </div>
 
                     </div>
