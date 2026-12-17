@@ -17,6 +17,7 @@ import ManageGamesPage from '../Pages/ManageGamesPage.jsx';
 import ManageWorkersPage from '../Pages/ManageWorkersPage.jsx';
 import Footer from "../Components/Footer.jsx"
 import ViewCustomersPage from '../Pages/ViewCustomersPage.jsx';
+import DashboardPage from "../Pages/DashboardPage.jsx";
 
 
 
@@ -61,6 +62,12 @@ function App() {
             <ViewCustomersPage />
           </ProtectedRoute>
         } />
+        <Route path="/dashboard" element={
+            <ProtectedRoute allowedRoles={["admin"]}>
+              <DashboardPage />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
       <Footer />
     </>

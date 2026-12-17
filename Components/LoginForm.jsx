@@ -39,8 +39,14 @@ export default function LoginForm() {
 
             })
             .catch((error) => {
-                setError(error.response?.data?.message || error.message)
 
+                const data = error.response?.data
+
+                const message = typeof data === "string"
+                    ? data
+                    : data?.message || error.message
+
+                setError(message)
             })
             .finally(() => {
                 setLoading(false)

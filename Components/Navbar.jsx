@@ -47,6 +47,7 @@ export default function Navbar() {
                             <NavLink to="/manage-games" className={navStyle}>Manage Games</NavLink>
                             <NavLink to="/manage-workers" className={navStyle}>Manage Workers</NavLink>
                             <NavLink to="/view-customers" className={navStyle}>View Customers </NavLink>
+                            <NavLink to="/dashboard" className={navStyle}>Dashboard </NavLink>
 
                         </>
                     )
