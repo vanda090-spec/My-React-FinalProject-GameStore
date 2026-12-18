@@ -1,6 +1,6 @@
 import { useWorkers } from "../Hooks/useWorkers";
 import AddWorkerForm from "../Components/AddWorkerForm";
-import { useState } from "react";
+import { useState, Fragment } from "react";
 import Button from "@mui/material/Button";
 import { useAxios } from "../Services/GameStore";
 import EditWorkerForm from "../Components/EditWorkerForm";
@@ -20,72 +20,99 @@ export default function ManageWorkersPage() {
 
     const allWorkers = workers.map((w) => (
 
-        <tr key={w.WorkerID} className="border-b border-border">
-            <td className="px-6 py-4 font-semibold">
-                #{w.WorkerID}
-            </td>
+        <Fragment key={w.WorkerID}>
 
-            <td className="px-6 py-4 font-medium">
-                {w.WorkerName}
-            </td>
+            <tr className="border-b border-border">
 
-            <td className="px-6 py-4">
-                <span className="bg-secondary/10 text-secondary
+                <td className="px-6 py-4 font-semibold">
+                    #{w.WorkerID}
+                </td>
+
+                <td className="px-6 py-4 font-medium">
+                    {w.WorkerName}
+                </td>
+
+                <td className="px-6 py-4">
+                    <span className="bg-secondary/10 text-secondary
                 px-3 py-1 rounded-full text-xs">
-                    {w.WorkerRole}
-                </span>
-            </td>
+                        {w.WorkerRole}
+                    </span>
+                </td>
 
-            <td className="px-6 py-4 text-primary font-semibold">
-                {w.WorkerSalary.toLocaleString()}
-            </td>
+                <td className="px-6 py-4 text-primary font-semibold">
+                    {w.WorkerSalary.toLocaleString()}
+                </td>
 
-            <td className="px-6 py-4">
-                {w.WorkerEmail}
-            </td>
+                <td className="px-6 py-4">
+                    {w.WorkerEmail}
+                </td>
 
-            <td className="px-6 py-4">
-                <div className="flex gap-2">
+                <td className="px-6 py-4">
+                    <div className="flex gap-2">
 
-                    <Button
-                        variant="outlined"
-                        onClick={() => setSelectedWorker(w)}
-                        disabled={deleteLoading}
-                        sx={{
-                            color: "#8b5cf6",
-                            borderColor: "#8b5cf6",
-                            textTransform: "none",
-                            borderRadius: "8px",
-                            "&:hover": {
+                        <Button
+                            variant="outlined"
+                            onClick={() =>
+                                setSelectedWorker(
+                                    selectedWorker?.WorkerID === w.WorkerID
+                                        ? null
+                                        : w
+                                )
+                            }
+                            disabled={deleteLoading}
+                            sx={{
+                                color: "#8b5cf6",
                                 borderColor: "#8b5cf6",
-                                backgroundColor: "rgba(139, 92, 246, 0.1)"
-                            }
-                        }}
-                    >
-                        Edit
-                    </Button>
+                                textTransform: "none",
+                                borderRadius: "8px",
+                                "&:hover": {
+                                    borderColor: "#8b5cf6",
+                                    backgroundColor: "rgba(139, 92, 246, 0.1)"
+                                }
+                            }}
+                        >
+                            {selectedWorker?.WorkerID === w.WorkerID
+                                ? "Close"
+                                : "Edit"}
+                                
+                        </Button>
 
-                    <Button
-                        variant="outlined"
-                        onClick={() => setWorkerToDelete(w)}
-                        disabled={deleteLoading}
-                        sx={{
-                            color: "#ef4444",
-                            borderColor: "#ef4444",
-                            textTransform: "none",
-                            borderRadius: "8px",
-                            "&:hover": {
+                        <Button
+                            variant="outlined"
+                            onClick={() => setWorkerToDelete(w)}
+                            disabled={deleteLoading}
+                            sx={{
+                                color: "#ef4444",
                                 borderColor: "#ef4444",
-                                backgroundColor: "rgba(239, 68, 68, 0.1)"
-                            }
-                        }}
-                    >
-                        Delete
-                    </Button>
+                                textTransform: "none",
+                                borderRadius: "8px",
+                                "&:hover": {
+                                    borderColor: "#ef4444",
+                                    backgroundColor: "rgba(239, 68, 68, 0.1)"
+                                }
+                            }}
+                        >
+                            Delete
+                        </Button>
 
-                </div>
-            </td>
-        </tr>
+                    </div>
+                </td>
+
+
+            </tr>
+            {selectedWorker?.WorkerID === w.WorkerID && (
+                <tr>
+                    <td colSpan={6} className="px-6 py-4">
+                        <EditWorkerForm
+                            key={selectedWorker.WorkerID}
+                            selectedWorker={selectedWorker}
+                            onWorkerUpdated={refreshWorkers}
+                            onCancel={() => setSelectedWorker(null)}
+                        />
+                    </td>
+                </tr>
+            )}
+        </Fragment>
     ))
 
     const handleDelete = (workerID) => {
@@ -144,15 +171,6 @@ export default function ManageWorkersPage() {
             )}
 
             <AddWorkerForm onWorkerAdded={refreshWorkers} />
-
-            {selectedWorker !== null && (
-                <EditWorkerForm
-                    key={selectedWorker.WorkerID}
-                    selectedWorker={selectedWorker}
-                    onWorkerUpdated={refreshWorkers}
-                    onCancel={() => setSelectedWorker(null)}
-                />
-            )}
 
             {workerToDelete !== null && (
                 <div className="fixed inset-0 z-50 flex items-center
