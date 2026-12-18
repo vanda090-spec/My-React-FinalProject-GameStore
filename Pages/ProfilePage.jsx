@@ -183,18 +183,12 @@ export default function ProfilePage() {
                             <p className="font-medium">{user.userCountry}</p>
                         </div>
 
-                        <div>
-                            <p className="text-muted text-sm mb-1">
-                                Account Type
-                            </p>
-
-                            <span className="inline-flex items-center
-                     bg-secondary/10 text-secondary
-                     rounded-lg px-3 py-1 text-sm font-medium">
-                                Customer
+                        <div className="flex items-center justify-end">
+                            <span className="text-xl font-bold tracking-widest">
+                                GAME<span className="text-primary">STORE</span>
                             </span>
                         </div>
-
+                        
                     </div>
 
                 </div>
