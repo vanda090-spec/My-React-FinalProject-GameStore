@@ -6,9 +6,8 @@ import { getGameImage } from "../utils/getGameImage";
 import { Link } from "react-router-dom";
 
 export default function CartPage() {
-    const { cart, removeFromCart, updateQuantity, getTotalPrice, clearCart, refreshCartStock } = useCart()
+    const { cart, removeFromCart, updateQuantity, getTotalPrice, clearCart, refreshCartStock,checkoutLoading, setCheckoutLoading  } = useCart()
     const api = useAxios()
-    const [loading, setLoading] = useState(false)
     const [error, setError] = useState("")
     const [success, setSuccess] = useState("")
 
@@ -20,11 +19,11 @@ export default function CartPage() {
 
     const handleCheckout = () => {
 
-        if (loading || cart.length === 0 || hasInvalidStock) {
+        if (checkoutLoading || cart.length === 0 || hasInvalidStock) {
             return
         }
 
-        setLoading(true)
+        setCheckoutLoading(true)
         setError("")
         setSuccess("")
 
@@ -60,7 +59,7 @@ export default function CartPage() {
                         })
                 }
             })
-            .finally(() => setLoading(false))
+            .finally(() => setCheckoutLoading(false))
     }
 
     if (cart.length === 0) {
@@ -189,7 +188,7 @@ export default function CartPage() {
                             </span>
 
                             <Button
-                                disabled={loading}
+                                disabled={checkoutLoading}
                                 variant="outlined"
                                 sx={quantityButtonStyle}
                                 onClick={() => updateQuantity(g.GameID, g.quantity - 1)}
@@ -202,7 +201,7 @@ export default function CartPage() {
                             </span>
 
                             <Button
-                                disabled={loading || isStockUnavailable || isStockLimitReached}
+                                disabled={checkoutLoading || isStockUnavailable || isStockLimitReached}
                                 variant="outlined"
                                 sx={quantityButtonStyle}
                                 onClick={() => updateQuantity(g.GameID, g.quantity + 1)}
@@ -237,7 +236,7 @@ export default function CartPage() {
 
                         <div className="mt-3">
                             <Button
-                                disabled={loading}
+                                disabled={checkoutLoading}
                                 onClick={() => removeFromCart(g.GameID)}
                                 sx={{
                                     color: "var(--color-danger)",
@@ -305,7 +304,7 @@ export default function CartPage() {
 
                 <div className="flex flex-col sm:flex-row gap-3 mt-6">
                     <Button
-                        disabled={loading}
+                        disabled={checkoutLoading}
                         onClick={() => clearCart()}
                         variant="outlined"
                         sx={{
@@ -330,7 +329,7 @@ export default function CartPage() {
                     </Button>
 
                     <Button
-                        disabled={loading || hasInvalidStock}
+                        disabled={checkoutLoading || hasInvalidStock}
                         onClick={handleCheckout}
                         variant="contained"
                         sx={{
@@ -353,7 +352,7 @@ export default function CartPage() {
                             }
                         }}
                     >
-                        {loading ? "Processing..." : "Checkout"}
+                        {checkoutLoading ? "Processing..." : "Checkout"}
                     </Button>
                 </div>
                 <Link

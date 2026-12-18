@@ -7,6 +7,7 @@ export const CartContext = createContext()
 export const CartContextProvider = ({ children }) => {
 
     const [cart, setCart] = useState([])
+    const [checkoutLoading, setCheckoutLoading] = useState(false)
     const { token, role } = useAuth()
 
     useEffect(() => {
@@ -16,7 +17,7 @@ export const CartContextProvider = ({ children }) => {
 
     const addToCart = (game) => {
 
-        if (!token || role !== "customer") {
+        if (!token || role !== "customer" || checkoutLoading) {
             return
         }
 
@@ -55,7 +56,7 @@ export const CartContextProvider = ({ children }) => {
 
     const removeFromCart = (gameID) => {
 
-        if (!token || role !== "customer") {
+        if (!token || role !== "customer" || checkoutLoading) {
             return
         }
 
@@ -67,7 +68,7 @@ export const CartContextProvider = ({ children }) => {
 
     const updateQuantity = (gameID, quantity) => {
 
-        if (!token || role !== "customer") {
+        if (!token || role !== "customer" || checkoutLoading) {
             return
         }
 
@@ -131,7 +132,7 @@ export const CartContextProvider = ({ children }) => {
         setCart([])
     }
     return (
-        <CartContext.Provider value={{ cart, addToCart, removeFromCart, updateQuantity, getTotalPrice, clearCart,refreshCartStock}}>
+        <CartContext.Provider value={{ cart, addToCart, removeFromCart, updateQuantity, getTotalPrice, clearCart, refreshCartStock,checkoutLoading, setCheckoutLoading }}>
             {children}
         </CartContext.Provider>
     )

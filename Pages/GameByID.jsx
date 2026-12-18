@@ -11,7 +11,7 @@ import EmptyState from "../Components/EmptyState.jsx";
 export default function GamesById() {
     const { id } = useParams();
     const { game, loading, error } = useGameById(id)
-    const { cart, addToCart, removeFromCart, updateQuantity, getTotalPrice } = useCart()
+    const { cart, addToCart, removeFromCart, updateQuantity, getTotalPrice, checkoutLoading } = useCart()
     const { token, role } = useAuth()
 
 
@@ -109,7 +109,7 @@ export default function GamesById() {
 
                             <div className="flex items-stretch gap-3 mb-3">
                                 <Button
-                                    disabled={isStockLimitReached}
+                                    disabled={checkoutLoading || isStockLimitReached}
                                     onClick={() => addToCart(game)}
                                     variant="contained"
                                     sx={{
@@ -138,11 +138,11 @@ export default function GamesById() {
                                                 ? "Stock limit reached"
                                                 : "Add to Cart +"
                                     }
-                                    
+
                                 </Button>
 
                                 <Button
-                                    disabled={quantity === 0}
+                                    disabled={checkoutLoading || quantity === 0}
                                     onClick={() => updateQuantity(game.GameID, quantity - 1)}
                                     variant="outlined"
                                     sx={{
@@ -167,7 +167,7 @@ export default function GamesById() {
                             </div>
 
                             <Button
-                                disabled={quantity === 0}
+                                disabled={checkoutLoading || quantity === 0}
                                 onClick={() => removeFromCart(game.GameID)}
                                 variant="outlined"
                                 fullWidth
