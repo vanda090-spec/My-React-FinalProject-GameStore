@@ -15,10 +15,8 @@ export default function CartPage() {
     const [stockRefresh, setStockRefresh] = useState(0)
 
 
-    const hasInvalidStock = cart.some((g) =>
-        !Number.isInteger(g.GameStock) ||
-        g.quantity > g.GameStock
-    )
+    const hasInvalidStock = cart.some((g) => !Number.isInteger(g.GameStock) || g.quantity > g.GameStock)
+    const hasInvalidPrice = cart.some((g) => !Number.isFinite(g.GamePrice) || g.GamePrice < 0)
 
     useEffect(() => {
         if (cart.length === 0 || checkoutLoading) return
@@ -51,7 +49,7 @@ export default function CartPage() {
 
     const handleCheckout = () => {
 
-        if (checkoutLoading || stockLoading || stockError || cart.length === 0 || hasInvalidStock) {
+        if (checkoutLoading || stockLoading || stockError || cart.length === 0 || hasInvalidStock || hasInvalidPrice) {
             return
         }
 
@@ -63,6 +61,7 @@ export default function CartPage() {
             GameID: g.GameID,
             OrderCount: g.quantity
         }))
+
 
         api.post('/main/orders/checkout', { items })
             .then((response) => {
@@ -182,6 +181,7 @@ export default function CartPage() {
                 const isOutOfStock = stock === 0
                 const isStockLimitReached = g.quantity >= stock
                 const isOverStock = g.quantity > stock
+                const isPriceUnavailable = !Number.isFinite(g.GamePrice) || g.GamePrice < 0
 
                 return <div key={g.GameID}
                     className="bg-surface border border-border
@@ -206,11 +206,11 @@ export default function CartPage() {
                         </h2>
 
                         <p className="text-muted text-sm mt-2">
-                            Unit price: ${Number(g.GamePrice).toFixed(2)}
+                            Unit price: {isPriceUnavailable ? "Unavailable" : `$${g.GamePrice.toFixed(2)}`}
                         </p>
 
                         <p className="text-primary text-lg font-semibold mt-2">
-                            Item Total: ${(g.GamePrice * g.quantity).toFixed(2)}
+                            Item Total: {isPriceUnavailable ? "Unavailable" : `$${(g.GamePrice * g.quantity).toFixed(2)}`}
                         </p>
 
                         <div className="flex items-center gap-3 mt-4">
@@ -319,18 +319,19 @@ export default function CartPage() {
                     </span>
 
                     <span className="text-primary text-2xl font-bold">
-                        ${getTotalPrice().toFixed(2)}
+                        {hasInvalidPrice ? "Unavailable" : `$${getTotalPrice().toFixed(2)}`}
                     </span>
                 </div>
 
                 {hasInvalidStock && (
-                    <div
-                        role="alert"
-                        className="bg-danger/10 border border-danger/30
-                         text-danger rounded-lg p-4 mt-4 text-sm"
-                    >
-                        Some games exceed available stock or have unavailable
-                        stock information. Please adjust your cart before checkout.
+                    <div role="alert" className="bg-danger/10 border border-danger/30 text-danger rounded-lg p-4 mt-4 text-sm">
+                        Some games exceed available stock or have unavailable stock information. Please adjust your cart before checkout.
+                    </div>
+                )}
+
+                {hasInvalidPrice && (
+                    <div role="alert" className="bg-danger/10 border border-danger/30 text-danger rounded-lg p-4 mt-4 text-sm">
+                        Some game prices are unavailable. Please refresh your cart.
                     </div>
                 )}
 
@@ -355,10 +356,10 @@ export default function CartPage() {
                             borderColor: "var(--color-secondary)",
                             borderRadius: "8px",
                             textTransform: "none",
-                            marginTop: "16px"
+
                         }}
                     >
-                        {stockLoading ? "Refreshing Stock..." : "Refresh Stock"}
+                        {stockLoading ? "Refreshing Cart..." : "Refresh Cart"}
                     </Button>
 
                     <Button
@@ -387,7 +388,7 @@ export default function CartPage() {
                     </Button>
 
                     <Button
-                        disabled={checkoutLoading || stockLoading || Boolean(stockError) || hasInvalidStock}
+                        disabled={checkoutLoading || stockLoading || Boolean(stockError) || hasInvalidStock || hasInvalidPrice}
                         onClick={handleCheckout}
                         variant="contained"
                         sx={{

@@ -47,6 +47,7 @@ export const CartContextProvider = ({ children }) => {
                     ? {
                         ...g,
                         GameStock: stock,
+                        GamePrice: game.GamePrice,
                         quantity: g.quantity + 1
                     }
                     : g
@@ -101,24 +102,24 @@ export const CartContextProvider = ({ children }) => {
         }
     }
 
-   const refreshCartStock = useCallback((games) => {
-    if (!token || role !== "customer") {
-        return
-    }
+    const refreshCartStock = useCallback((games) => {
+        if (!token || role !== "customer") {
+            return
+        }
 
-    setCart((prevCart) => {
-        return prevCart.map((g) => {
-            const updatedGame = games.find(
-                (game) => game.GameID === g.GameID
-            )
-
-            return {
-                ...g,
-                GameStock: updatedGame?.GameStock ?? null
-            }
+        setCart((prevCart) => {
+            return prevCart.map((g) => {
+                const updatedGame = games.find(
+                    (game) => game.GameID === g.GameID
+                )
+                return {
+                    ...g,
+                    GameStock: updatedGame?.GameStock ?? null,
+                    GamePrice: updatedGame?.GamePrice ?? null
+                }
+            })
         })
-    })
-}, [token, role])
+    }, [token, role])
 
     const getTotalPrice = () => {
 
@@ -129,7 +130,7 @@ export const CartContextProvider = ({ children }) => {
         setCart([])
     }
     return (
-        <CartContext.Provider value={{ cart, addToCart, removeFromCart, updateQuantity, getTotalPrice, clearCart, refreshCartStock,checkoutLoading, setCheckoutLoading }}>
+        <CartContext.Provider value={{ cart, addToCart, removeFromCart, updateQuantity, getTotalPrice, clearCart, refreshCartStock, checkoutLoading, setCheckoutLoading }}>
             {children}
         </CartContext.Provider>
     )
