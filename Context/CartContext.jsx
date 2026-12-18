@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from './AuthContext';
 
 export const CartContext = createContext()
@@ -101,27 +101,24 @@ export const CartContextProvider = ({ children }) => {
         }
     }
 
-    const refreshCartStock = (games) => {
-
-        if (!token || role !== "customer") {
-            return
-        }
-
-        setCart((prevCart) => {
-
-            return prevCart.map((g) => {
-
-                const updatedGame = games.find(
-                    (game) => game.GameID === g.GameID
-                )
-
-                return {
-                    ...g,
-                    GameStock: updatedGame?.GameStock ?? null
-                }
-            })
-        })
+   const refreshCartStock = useCallback((games) => {
+    if (!token || role !== "customer") {
+        return
     }
+
+    setCart((prevCart) => {
+        return prevCart.map((g) => {
+            const updatedGame = games.find(
+                (game) => game.GameID === g.GameID
+            )
+
+            return {
+                ...g,
+                GameStock: updatedGame?.GameStock ?? null
+            }
+        })
+    })
+}, [token, role])
 
     const getTotalPrice = () => {
 

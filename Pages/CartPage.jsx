@@ -1,15 +1,18 @@
 import { useCart } from "../Context/CartContext";
 import { Button } from '@mui/material';
 import { useAxios } from "../Services/GameStore";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { getGameImage } from "../utils/getGameImage";
 import { Link } from "react-router-dom";
 
 export default function CartPage() {
-    const { cart, removeFromCart, updateQuantity, getTotalPrice, clearCart, refreshCartStock,checkoutLoading, setCheckoutLoading  } = useCart()
+    const { cart, removeFromCart, updateQuantity, getTotalPrice, clearCart, refreshCartStock, checkoutLoading, setCheckoutLoading } = useCart()
     const api = useAxios()
     const [error, setError] = useState("")
     const [success, setSuccess] = useState("")
+    const [stockLoading, setStockLoading] = useState(true)
+    const [stockError, setStockError] = useState("")
+    const [stockRefresh, setStockRefresh] = useState(0)
 
 
     const hasInvalidStock = cart.some((g) =>
@@ -17,9 +20,38 @@ export default function CartPage() {
         g.quantity > g.GameStock
     )
 
+    useEffect(() => {
+        if (cart.length === 0 || checkoutLoading) return
+
+        let active = true
+        setStockLoading(true)
+        setStockError("")
+
+        api.get("/main/games")
+            .then((response) => {
+                if (active) {
+                    refreshCartStock(response.data.games)
+                }
+            })
+            .catch(() => {
+                if (active) {
+                    setStockError("Unable to refresh stock. Please try again.")
+                }
+            })
+            .finally(() => {
+                if (active) {
+                    setStockLoading(false)
+                }
+            })
+
+        return () => {
+            active = false
+        }
+    }, [api, cart.length, refreshCartStock, checkoutLoading, stockRefresh])
+
     const handleCheckout = () => {
 
-        if (checkoutLoading || cart.length === 0 || hasInvalidStock) {
+        if (checkoutLoading || stockLoading || stockError || cart.length === 0 || hasInvalidStock) {
             return
         }
 
@@ -201,7 +233,7 @@ export default function CartPage() {
                             </span>
 
                             <Button
-                                disabled={checkoutLoading || isStockUnavailable || isStockLimitReached}
+                                disabled={checkoutLoading || stockLoading || Boolean(stockError) || isStockUnavailable || isStockLimitReached}
                                 variant="outlined"
                                 sx={quantityButtonStyle}
                                 onClick={() => updateQuantity(g.GameID, g.quantity + 1)}
@@ -303,6 +335,32 @@ export default function CartPage() {
                 )}
 
                 <div className="flex flex-col sm:flex-row gap-3 mt-6">
+
+                    {stockError && (
+                        <p role="alert" className="text-danger text-sm mt-4">
+                            {stockError}
+                        </p>
+                    )}
+
+                    <Button
+                        variant="outlined"
+                        disabled={checkoutLoading || stockLoading}
+                        onClick={() => {
+                            setError("")
+                            setStockLoading(true)
+                            setStockRefresh(prev => prev + 1)
+                        }}
+                        sx={{
+                            color: "var(--color-secondary)",
+                            borderColor: "var(--color-secondary)",
+                            borderRadius: "8px",
+                            textTransform: "none",
+                            marginTop: "16px"
+                        }}
+                    >
+                        {stockLoading ? "Refreshing Stock..." : "Refresh Stock"}
+                    </Button>
+
                     <Button
                         disabled={checkoutLoading}
                         onClick={() => clearCart()}
@@ -329,7 +387,7 @@ export default function CartPage() {
                     </Button>
 
                     <Button
-                        disabled={checkoutLoading || hasInvalidStock}
+                        disabled={checkoutLoading || stockLoading || Boolean(stockError) || hasInvalidStock}
                         onClick={handleCheckout}
                         variant="contained"
                         sx={{
