@@ -16,37 +16,39 @@ export default function EditGameForm({ selectedGame, onGameUpdated, onCancel }) 
             [e.target.name]: e.target.value
         })
     }
-
     const handleUpdate = (e) => {
-
         e.preventDefault()
         const price = Number(game.GamePrice)
         const stock = Number(game.GameStock)
         setError("")
+
         if (game.GameName.trim() === "" || game.GamePrice === "" || price < 0 || !Number.isFinite(price) || game.GameCategory.trim() === "") {
             setError("Valid fields are required")
             return
         }
-        if (game.GameStock == null || game.GameStock === "" ||
-            !Number.isInteger(stock) || stock < 0) {
+        if (game.GameStock == null || game.GameStock === "" || !Number.isInteger(stock) || stock < 0) {
             setError("Game stock must be a non-negative integer")
             return
         }
-        setLoading(true)
-        api.put(`/main/games/${game.GameID}`, {
+
+        const gameData = {
             GameName: game.GameName,
             GamePrice: price,
-            GameCategory: game.GameCategory,
-            GameStock: stock
-        })
+            GameCategory: game.GameCategory
+        }
+
+        if (stock !== Number(selectedGame.GameStock)) {
+            gameData.GameStock = stock
+        }
+
+        setLoading(true)
+        api.put(`/main/games/${game.GameID}`, gameData)
             .then(() => {
                 onGameUpdated()
                 onCancel()
             })
             .catch((error) => {
-                setError(error.response?.data?.message ||
-                    error.response?.data ||
-                    error.message)
+                setError(error.response?.data?.message || error.response?.data || error.message)
             })
             .finally(() => {
                 setLoading(false)
