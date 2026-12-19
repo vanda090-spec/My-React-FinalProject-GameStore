@@ -8,16 +8,19 @@ export function useProfile() {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState("")
     const [refresh, setRefresh] = useState(0)
-
+    
     useEffect(() => {
+        let active = true
         setLoading(true)
         setError("")
 
         api.get("/main/users/info/me")
             .then((response) => {
+                if (!active) return
                 setUser(response.data?.user ?? null)
             })
             .catch((error) => {
+                if (!active) return
                 if (error.response?.status === 404) {
                     setError("Profile not found")
                 }
@@ -26,8 +29,14 @@ export function useProfile() {
                 }
             })
             .finally(() => {
-                setLoading(false)
+                if (active) {
+                    setLoading(false)
+                }
             })
+
+        return () => {
+            active = false
+        }
     }, [api, refresh])
 
     const refreshProfile = () => {

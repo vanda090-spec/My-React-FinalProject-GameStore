@@ -12,16 +12,18 @@ export function useGameById(id) {
 
 
     useEffect(() => {
-
+        let active = true
         setLoading(true)
         setError("")
         setGame(null)
 
         api.get(`/main/games/${id}`)
             .then((response) => {
+                if (!active) return
                 setGame(response?.data?.gameId ?? null)
             })
             .catch((error) => {
+                if (!active) return
                 if (error.response?.status === 404) {
                     setGame(null)
                 }
@@ -30,8 +32,14 @@ export function useGameById(id) {
                 }
             })
             .finally(() => {
-                setLoading(false)
+                if (active) {
+                    setLoading(false)
+                }
             })
+
+        return () => {
+            active = false
+        }
     }, [api, id])
 
     return { game, loading, error }

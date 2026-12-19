@@ -10,36 +10,39 @@ export function useCustomers() {
     const api = useAxios()
 
     useEffect(() => {
-
+        let active = true
         setLoading(true)
         setError("")
 
         api.get("/main/users/info")
             .then((response) => {
-                setCustomers(response.data.users)
+                if (!active) return
+                setCustomers(response.data?.users ?? [])
             })
             .catch((error) => {
+                if (!active) return
 
                 const data = error.response?.data
-
                 const message = typeof data === "string"
                     ? data
                     : data?.message || error.message
 
-                if (
-                    error.response?.status === 404 &&
-                    message === "Users not found"
-                ) {
+                if (error.response?.status === 404 && message === "Users not found") {
                     setCustomers([])
                 } else {
                     setError(message)
                 }
             })
             .finally(() => {
-                setLoading(false)
+                if (active) {
+                    setLoading(false)
+                }
             })
 
-    }, [])
+        return () => {
+            active = false
+        }
+    }, [api])
 
     return { customers, loading, error }
 }

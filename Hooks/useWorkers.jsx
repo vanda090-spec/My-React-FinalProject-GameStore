@@ -9,21 +9,30 @@ export function useWorkers() {
     const [refresh, setRefresh] = useState(0)
     const api = useAxios()
 
+useEffect(() => {
+    let active = true
+    setLoading(true)
+    setError("")
 
-    useEffect(() => {
-        setLoading(true)
-        setError("")
-        api.get("/main/workers")
-            .then((response) => {
-                setWorkers(response?.data?.workers ?? [])
-            })
-            .catch((error) => {
-                setError(error.response?.data?.message || error.response?.data || error.message)
-            })
-            .finally(() => {
+    api.get("/main/workers")
+        .then((response) => {
+            if (!active) return
+            setWorkers(response?.data?.workers ?? [])
+        })
+        .catch((error) => {
+            if (!active) return
+            setError(error.response?.data?.message || error.response?.data || error.message)
+        })
+        .finally(() => {
+            if (active) {
                 setLoading(false)
-            })
-    }, [api,refresh])
+            }
+        })
+
+    return () => {
+        active = false
+    }
+}, [api, refresh])
 
     const refreshWorkers = () => {
         setRefresh((prev) => prev + 1)
