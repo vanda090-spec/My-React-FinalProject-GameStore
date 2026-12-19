@@ -11,8 +11,7 @@ export function useGames() {
 
     useEffect(() => {
         let active = true
-        setLoading(true)
-        setError("")
+        
 
         api.get("/main/games")
             .then((response) => {
@@ -33,7 +32,10 @@ export function useGames() {
             active = false
         }
     }, [api, refresh])
+
     const refreshGames = () => {
+        setLoading(true)
+        setError("")
         setRefresh(prev => prev + 1)
     }
 

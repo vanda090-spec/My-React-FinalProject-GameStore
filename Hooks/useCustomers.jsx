@@ -11,8 +11,7 @@ export function useCustomers() {
 
     useEffect(() => {
         let active = true
-        setLoading(true)
-        setError("")
+        
 
         api.get("/main/users/info")
             .then((response) => {

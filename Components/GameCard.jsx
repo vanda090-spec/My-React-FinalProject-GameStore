@@ -3,6 +3,8 @@ import { getGameImage } from "../utils/getGameImage";
 
 export default function GameCard({ game }) {
 
+    const isPriceUnavailable = !Number.isFinite(game.GamePrice) || game.GamePrice < 0
+
     return (
         <article className="bg-surface border border-border
                 rounded-xl overflow-hidden hover:border-primary/60
@@ -27,7 +29,7 @@ export default function GameCard({ game }) {
                 </h2>
 
                 <p className="text-lg font-semibold mt-3">
-                    ${Number(game.GamePrice).toFixed(2)}
+                   {isPriceUnavailable ? "Price unavailable" : `$${game.GamePrice.toFixed(2)}`}
                 </p>
                 
                 <p className={`text-sm font-medium mt-2

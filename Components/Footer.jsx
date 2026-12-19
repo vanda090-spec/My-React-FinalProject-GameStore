@@ -1,3 +1,4 @@
+const currentYear = new Date().getFullYear()
 export default function Footer() {
     return (
         <footer className="border-t border-border bg-surface mt-12 py-6">
@@ -11,7 +12,7 @@ export default function Footer() {
                 </p>
 
                 <p className="text-muted text-xs mt-4">
-                    © {new Date().getFullYear()} GameStore.
+                    © {currentYear} GameStore. GameStore.
                     All rights reserved.
                 </p>
             </div>

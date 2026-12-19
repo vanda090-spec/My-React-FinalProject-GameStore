@@ -31,6 +31,8 @@ export default function GamesById() {
             </main>
         )
     }
+    const isPriceUnavailable = !Number.isFinite(game.GamePrice) || game.GamePrice < 0
+    const hasInvalidPrice = cart.some((g) => !Number.isFinite(g.GamePrice) || g.GamePrice < 0)
     const quantity = cart.find((c) => c.GameID === game.GameID)?.quantity ?? 0
     const stock = game.GameStock ?? 0
     const isOutOfStock = stock === 0
@@ -68,7 +70,7 @@ export default function GamesById() {
                     </h1>
 
                     <p className="text-primary text-3xl font-bold mt-6">
-                        ${Number(game.GamePrice).toFixed(2)}
+                        {isPriceUnavailable ? "Price unavailable" : `$${game.GamePrice.toFixed(2)}`}
                     </p>
                     <p className={`text-sm font-medium mt-3 mb-6
                         ${game.GameStock == null
@@ -101,7 +103,7 @@ export default function GamesById() {
                                 <div className="flex items-center justify-between">
                                     <p className="text-muted">Total cart price</p>
                                     <p className="text-primary text-xl font-bold">
-                                        ${getTotalPrice().toFixed(2)}
+                                        {hasInvalidPrice ? "Unavailable" : `$${getTotalPrice().toFixed(2)}`}
                                     </p>
                                 </div>
 
@@ -109,7 +111,7 @@ export default function GamesById() {
 
                             <div className="flex items-stretch gap-3 mb-3">
                                 <Button
-                                    disabled={checkoutLoading || isStockLimitReached}
+                                    disabled={checkoutLoading || isStockLimitReached || isPriceUnavailable}
                                     onClick={() => addToCart(game)}
                                     variant="contained"
                                     sx={{
@@ -130,13 +132,15 @@ export default function GamesById() {
                                         }
                                     }}
                                 >
-                                    {game.GameStock == null
-                                        ? "Stock unavailable"
-                                        : isOutOfStock
-                                            ? "Out of Stock"
-                                            : isStockLimitReached
-                                                ? "Stock limit reached"
-                                                : "Add to Cart +"
+                                    {isPriceUnavailable
+                                        ? "Price unavailable"
+                                        : game.GameStock == null
+                                            ? "Stock unavailable"
+                                            : isOutOfStock
+                                                ? "Out of Stock"
+                                                : isStockLimitReached
+                                                    ? "Stock limit reached"
+                                                    : "Add to Cart +"
                                     }
 
                                 </Button>

@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import { useState, useEffect, useCallback } from 'react';
+import { useState,useCallback } from 'react';
 import { useAuth } from './AuthContext';
 
 export const CartContext = createContext()
@@ -9,11 +9,6 @@ export const CartContextProvider = ({ children }) => {
     const [cart, setCart] = useState([])
     const [checkoutLoading, setCheckoutLoading] = useState(false)
     const { token, role } = useAuth()
-
-    useEffect(() => {
-        setCart([])
-    }, [token])
-
 
     const addToCart = (game) => {
 

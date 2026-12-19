@@ -14,7 +14,7 @@ const getRole = (token) => {
     try {
         return jwtDecode(token).role
     }
-    catch (error) {
+    catch {
         return null
     }
 }

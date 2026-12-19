@@ -8,11 +8,10 @@ export function useProfile() {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState("")
     const [refresh, setRefresh] = useState(0)
-    
+
     useEffect(() => {
         let active = true
-        setLoading(true)
-        setError("")
+
 
         api.get("/main/users/info/me")
             .then((response) => {
@@ -40,6 +39,8 @@ export function useProfile() {
     }, [api, refresh])
 
     const refreshProfile = () => {
+        setLoading(true)
+        setError("")
         setRefresh(prev => prev + 1)
     }
 

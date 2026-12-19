@@ -10,8 +10,7 @@ export function useOrders(){
     
 useEffect(() => {
     let active = true
-    setLoading(true)
-    setError("")
+   
 
     api.get("/main/orders/me")
         .then((response) => {
