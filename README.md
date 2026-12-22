@@ -18,7 +18,7 @@ A full-stack game store management system built with React and Node.js.
 - Change password
 
 ### Employee
-- View and manage customer orders
+- View customer orders
 
 ### Admin
 - Manage games and inventory
