@@ -4,6 +4,7 @@ import { useAxios } from "../Services/GameStore";
 import { useState, useEffect } from "react";
 import { getGameImage } from "../utils/getGameImage";
 import { Link } from "react-router-dom";
+import CartModal from "../Components/CartModal";
 
 export default function CartPage() {
     const { cart, removeFromCart, updateQuantity, getTotalPrice, clearCart, refreshCartStock, checkoutLoading, setCheckoutLoading } = useCart()
@@ -166,14 +167,12 @@ export default function CartPage() {
 
             </div>
 
-            {error && (
-                <div className="bg-danger/10 border border-danger/30
-        text-danger rounded-lg p-4 mb-6 text-sm"
-                    role="alert">
-                    {error}
-                </div>
-            )}
-
+            <CartModal
+                isOpen={Boolean(error)}
+                message={error}
+                onClose={() => setError("")}
+            />
+            
             {cart.map((g) => {
 
                 const stock = g.GameStock

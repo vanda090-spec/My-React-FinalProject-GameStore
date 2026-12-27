@@ -24,7 +24,6 @@ export default function Navbar() {
             <Link to="/" className="text-2xl font-bold tracking-wider"> GAME<span className="text-primary">STORE</span></Link>
             <div className="flex flex-wrap items-center gap-3 md:gap-6">
                 <NavLink to="/" end className={navStyle}>Home </NavLink>
-
                 <NavLink to="/games" className={navStyle}>Games</NavLink>
                 {token && role === "customer" && (
                     <>
